@@ -1,0 +1,1536 @@
+ID	Имя	Категория	Модель	Параметр	Выход	Примечание
+Sandstone	Песчаник	Горные породы	mine	1	0	Твёрдость 1. Один удар каменной киркой и возможное дробление обломка. Широко распространён.
+Shale	Сланец	Горные породы	mine	1	0	Твёрдость 1. Минимальные затраты на разрушение блока.
+Limestone	Известняк	Горные породы	mine	2	0	Твёрдость 2. Требует двух ударов каменной киркой. Используется в производстве извести и стекла.
+Granite	Гранит	Горные породы	mine	3	0	Твёрдость 3. Три удара каменной киркой и возможное дробление обломка.
+Gneiss	Гнейс	Горные породы	mine	4	0	Твёрдость 4. Повышенный расход калорий и прочности инструмента.
+Basalt	Базальт	Горные породы	mine	5	0	Твёрдость 5. Самая трудоёмкая из рассматриваемых горных пород при использовании каменной кирки.
+Coal	Уголь	Полезные ископаемые	mine	2	0	Твёрдость 2. Дополнительные затраты на поиск угольного пласта и разработку шахты.
+Sulfur	Сера	Полезные ископаемые	mine	2	0	Твёрдость 2. Ограниченная доступность месторождений и дополнительные расходы на поиск.
+IronOre	Железная руда	Полезные ископаемые	mine	2	0	Твёрдость 2. Учитывается разработка шахты, удаление пустой породы и транспортировка.
+CopperOre	Медная руда	Полезные ископаемые	mine	3	0	Твёрдость 3. Дополнительные затраты на разведку и доступ к месторождению.
+GoldOre	Золотая руда	Полезные ископаемые	mine	3	0	Твёрдость 3. Повышенная надбавка за редкость месторождений и сложность разведки.
+Dirt	Земля	Грунты	tool	1	0	Одно применение деревянной лопаты на блок. Расход 20 ккал, износ инструмента и перенос.
+Sand	Песок	Грунты	tool	1	0	Одно применение лопаты. Дополнительно требуется перемещение тяжёлого материала.
+Clay	Глина	Грунты	tool	1	0	Одно применение лопаты. Высокий вес материала ограничивает объём перевозки.
+Peat	Торф	Грунты	tool	1	0	Одно применение лопаты. Небольшой вес компенсирует ограниченность мест добычи.
+CrushedSandstone	Дроблёный песчаник	Природные дроблёные материалы	tool	1	0	Прямая добыча природного блока лопатой. Производство на дробилке рассчитывается отдельно.
+CrushedShale	Дроблёный сланец	Природные дроблёные материалы	tool	1	0	Природные залежи позволяют получить материал за одно применение лопаты.
+CrushedLimestone	Дроблёный известняк	Природные дроблёные материалы	tool	1	0	Прямая добыча лопатой при наличии природного месторождения.
+CrushedGranite	Дроблёный гранит	Природные дроблёные материалы	tool	1	0	Прямая добыча лопатой без затрат на работу дробилки.
+CrushedBasalt	Дроблёный базальт	Природные дроблёные материалы	tool	1	0	Преимущество природных залежей заключается в отсутствии затрат на разрушение базальта киркой.
+CrushedCoal	Дроблёный уголь	Природные дроблёные материалы	tool	1	0	Стоимость прямой добычи природного блока. Запасы таких залежей ограничены.
+CrushedSulfur	Дроблёная сера	Природные дроблёные материалы	tool	1	0	Стоимость прямой добычи лопатой при обнаружении природной залежи.
+CrushedIronOre	Дроблёная железная руда	Природные дроблёные материалы	tool	1	0	Прямая добыча готовой дроблёной руды. Цена применима только к природным запасам.
+CrushedCopperOre	Дроблёная медная руда	Природные дроблёные материалы	tool	1	0	Прямая добыча готовой дроблёной руды. При исчерпании залежей потребуется переработка.
+CrushedGoldOre	Дроблёная золотая руда	Природные дроблёные материалы	tool	1	0	Минимальная стоимость добычи уже обнаруженной природной залежи без расходов на разведку.
+BirchLog	Берёзовое бревно	Древесина	wood	29	75	Прочность дерева 15, максимальный базовый выход 75 брёвен. Учтены валка, разделка и уборка.
+CedarLog	Кедровое бревно	Древесина	wood	29	75	Прочность дерева 15, максимальный базовый выход 75 брёвен.
+FirLog	Пихтовое бревно	Древесина	wood	29	75	Прочность дерева 15, максимальный базовый выход 75 брёвен.
+SpruceLog	Еловое бревно	Древесина	wood	29	75	Прочность дерева 15, максимальный базовый выход 75 брёвен.
+RedwoodLog	Бревно секвойи	Древесина	wood	29	75	Расчёт для обычной секвойи с прочностью 15 и выходом до 75 брёвен.
+OakLog	Дубовое бревно	Древесина	wood	53	120	Прочность дерева 30 компенсируется увеличенным выходом до 120 брёвен.
+JoshuaLog	Бревно дерева Джошуа	Древесина	wood	23	60	Прочность дерева 12, выход до 60 брёвен. Расходы на уборку распределяются на меньший объём.
+PalmLog	Пальмовое бревно	Древесина	wood	17	45	Прочность дерева 9, выход до 45 брёвен. Небольшой объём древесины на одно дерево.
+SaguaroRib	Ребро сагуаро	Древесина	wood	19	45	Прочность 10,5 и выход до 45 единиц. Повышенные затраты на единицу древесины.
+CeibaLog	Бревно сейбы	Древесина	wood	62	90	Прочность дерева 45, выход до 90 брёвен. Высокий расход калорий на валку.
+WoodPulp	Древесная масса	Побочные продукты леса	tool	4.5	0	При расчистке древесного мусора можно получить 4–5 единиц за действие топором.
+Acorn	Жёлудь	Побочные продукты леса	side	0	0	Побочный продукт расчистки дуба. Основные расходы уже учтены в стоимости древесины.
+GiantCactusFruit	Плод гигантского кактуса	Побочные продукты леса	side	0	0	Побочный продукт уборки сагуаро. Учитываются сбор и перемещение.
+PlantFibers	Растительные волокна	Волокна	tool	2	0	Сбор серпом за 20 ккал. При расчётном выходе двух единиц расход распределяется между ними.
+FlaxStem	Стебель льна	Волокна	tool	2.5	0	Выход 1–4 единицы за растение. Расчётный средний выход 2,5 единицы.
+CottonBoll	Коробочка хлопка	Волокна	pick	2	0	Ручной сбор 1–3 единиц. После сбора сохраняется половина роста растения.
+Kelp	Ламинария	Волокна	tool	4.5	0	Выход 2–7 единиц за растение. Высокая урожайность компенсирует сложность подводного сбора.
+Wheat	Пшеница	Зерновые	tool	2	0	Сбор серпом. Базовый выход 1–3 единицы. После сбора необходима повторная посадка.
+Rice	Рис	Зерновые	tool	2.5	0	Выход 1–4 единицы. Часть урожая может использоваться для следующей посадки.
+Corn	Кукуруза	Зерновые	pick	2	0	Ручной сбор 1–3 единиц с растения. Расчёт минимальной стоимости сбора.
+Beans	Бобы	Овощи	pick	2	0	Ручной сбор 1–3 единиц. Урожай также используется для посадки.
+Beet	Свёкла	Овощи	pick	2	0	Ручной сбор 1–3 единиц. Возможен дополнительный выход ботвы.
+Tomato	Помидор	Овощи	pick	2	0	Ручной сбор 1–3 единиц. После сбора растение сохраняет половину роста.
+TaroRoot	Корень таро	Овощи	tool	2	0	Добывается лопатой. Выход 1–3 единицы на растение.
+CamasBulb	Луковица камассии	Овощи	tool	2	0	Добывается лопатой. Выход 1–3 единицы, часть урожая подходит для посадки.
+Pumpkin	Тыква	Овощи	pick	1.5	0	Ручной сбор с небольшим выходом 1–2 единицы на растение.
+Huckleberries	Ягоды	Фрукты и ягоды	pick	2.5	0	Ручной сбор 1–4 единиц. Растение сохраняет половину роста после сбора.
+Papaya	Папайя	Фрукты и ягоды	pick	2	0	Выход 1–3 единицы. Возможен повторный сбор с того же растения.
+Pineapple	Ананас	Фрукты и ягоды	pick	1	0	Одно растение даёт один плод. Все расходы на сбор приходятся на одну единицу.
+PricklyPearFruit	Плод опунции	Фрукты и ягоды	pick	1.5	0	Выход 1–2 плода. После сбора сохраняется часть роста растения.
+AgaveLeaves	Листья агавы	Зелень	tool	2	0	Сбор серпом. Выход 1–3 единицы с растения.
+FireweedShoots	Побеги кипрея	Зелень	tool	2	0	Сбор серпом с базовым выходом 1–3 единицы.
+Fiddleheads	Побеги папоротника	Зелень	pick	2.5	0	Ручной сбор с высоким выходом 1–4 единицы.
+BeetGreens	Свекольная ботва	Зелень	side	0	0	Побочный продукт сбора свёклы. Вероятность получения составляет 50%.
+BoleteMushrooms	Боровики	Грибы	pick	2	0	Ручной сбор 1–3 единиц.
+CriminiMushrooms	Шампиньоны	Грибы	pick	2	0	Ручной сбор 1–3 единиц.
+AmanitaMushrooms	Мухоморы	Грибы	pick	1.5	0	Ручной сбор 1–2 единиц. Используются как сырьё в рецептах.
+CookeinaMushrooms	Грибы Кукеина	Грибы	pick	1.5	0	Ручной сбор с небольшим выходом 1–2 единицы.
+Sunflower	Подсолнечник	Цветы	tool	2	0	Сбор серпом. Выход 1–3 единицы с растения.
+Rose	Роза	Цветы	pick	2	0	При сборе дополнительно получаются растительные волокна. Расходы распределяются между продуктами.
+Daisy	Ромашка	Цветы	pick	2	0	Ручной сбор 1–3 единиц. Подходит для получения лепестков и природных волокон.
+Tulip	Тюльпан	Цветы	pick	2	0	Ручной сбор 1–3 единиц с растения.
+Orchid	Орхидея	Цветы	pick	2	0	Ручной сбор 1–3 единиц с растения.
+TrilliumFlower	Триллиум	Цветы	pick	2	0	Ручной сбор 1–3 единиц с растения.
+CreosoteFlower	Цветок креозотового куста	Цветы	pick	2	0	Упрощённая групповая оценка стоимости растительного сырья с выходом 1–3 единицы.
+Lupine	Люпин	Цветы	tool	1.5	0	Сбор серпом при небольшом выходе 1–2 единицы.
+PacificSardine	Тихоокеанская сардина	Рыбалка	fish	0.5	0	Две сардины дают одну единицу сырого рыбного филе.
+Clam	Моллюск	Рыбалка	fish	0.5	0	Два моллюска дают одну единицу сырого рыбного филе.
+Urchin	Морской ёж	Рыбалка	fish	0.5	0	Два морских ежа дают одну единицу сырого рыбного филе.
+CrabCarcass	Краб	Рыбалка	fish	1	0	Один краб даёт одну единицу сырого рыбного филе.
+MoonJellyfish	Лунная медуза	Рыбалка	fish	1	0	Одна медуза даёт одну единицу сырого рыбного филе.
+Bass	Окунь	Рыбалка	fish	2	0	Средняя рыба. При разделке получается две единицы сырого рыбного филе.
+Cod	Треска	Рыбалка	fish	2	0	Средняя рыба. При разделке получается две единицы сырого рыбного филе.
+Salmon	Лосось	Рыбалка	fish	2	0	Средняя рыба. При разделке получается две единицы сырого рыбного филе.
+Trout	Форель	Рыбалка	fish	2	0	Средняя рыба. При разделке получается две единицы сырого рыбного филе.
+Tuna	Тунец	Рыбалка	fish	4	0	Крупная рыба. При разделке получается четыре единицы сырого рыбного филе.
+BlueShark	Голубая акула	Рыбалка	fish	4	0	Крупная рыба. При разделке получается четыре единицы сырого рыбного филе.
+HareCarcass	Туша зайца	Охота	hunt	2	0	Здоровье 1,5. Два попадания деревянным луком. Учтены стрелы и расход калорий.
+AgoutiCarcass	Туша агути	Охота	hunt	2	0	Здоровье 1,5. Два попадания деревянным луком.
+OtterCarcass	Туша выдры	Охота	hunt	2	0	Здоровье 1,5. Два попадания деревянным луком.
+PrairieDogCarcass	Туша луговой собачки	Охота	hunt	2	0	Здоровье 1,5. Два попадания деревянным луком.
+TurkeyCarcass	Туша индейки	Охота	hunt	2	0	Здоровье 2. Два попадания деревянным луком.
+FoxCarcass	Туша лисицы	Охота	hunt	4	0	Здоровье 3,5. Четыре попадания деревянным луком.
+CoyoteCarcass	Туша койота	Охота	hunt	5	0	Здоровье 4,5. Пять попаданий деревянным луком.
+SnappingTurtleCarcass	Туша каймановой черепахи	Охота	hunt	5	0	Здоровье 4,5. Пять попаданий деревянным луком.
+DeerCarcass	Туша оленя	Охота	hunt	6	0	Здоровье 6. Шесть попаданий деревянным луком.
+MountainGoatCarcass	Туша горного козла	Охота	hunt	6	0	Здоровье 6. Шесть попаданий деревянным луком.
+BighornCarcass	Туша снежного барана	Охота	hunt	6	0	Здоровье 6. Шесть попаданий деревянным луком.
+WolfCarcass	Туша волка	Охота	hunt	6	0	Здоровье 5,5. Шесть попаданий деревянным луком.
+AlligatorCarcass	Туша аллигатора	Охота	hunt	6	0	Здоровье 6. Шесть попаданий деревянным луком.
+JaguarCarcass	Туша ягуара	Охота	hunt	6	0	Здоровье 6. Шесть попаданий деревянным луком.
+ElkCarcass	Туша вапити	Охота	hunt	9	0	Здоровье 8,5. Девять попаданий деревянным луком.
+BisonCarcass	Туша бизона	Охота	hunt	12	0	Здоровье 12. Двенадцать попаданий деревянным луком. Значительный расход стрел.
+JungleCampfireStew	Джунглевое рагу на костре	Блюда на костре	craft	0	0	
+JungleCampfireSalad	Джунглевый салат на костре	Блюда на костре	craft	0	0	
+FriedCamas	Жареная камассия	Блюда на костре	craft	0	0	
+FriedTomatoes	Жареные помидоры	Блюда на костре	craft	0	0	
+FriedHeartsOfPalm	Жареные сердцевины пальмы	Блюда на костре	craft	0	0	
+FriedFiddleheads	Жареный папоротник	Блюда на костре	craft	0	0	
+FriedTaro	Жареный таро	Блюда на костре	craft	0	0	
+CampfireRoast	Жаркое на костре	Блюда на костре	craft	0	0	
+ToppedPorridge	Каша с добавками	Блюда на костре	craft	0	0	
+MeatyStew	Мясное рагу	Блюда на костре	craft	0	0	
+FieldCampfireStew	Полевое рагу на костре	Блюда на костре	craft	0	0	
+Bannock	Пресная лепёшка	Блюда на костре	craft	0	0	
+WildStew	Рагу из диких растений	Блюда на костре	craft	0	0	
+RootCampfireStew	Рагу из корнеплодов на костре	Блюда на костре	craft	0	0	
+RootCampfireSalad	Салат из корнеплодов на костре	Блюда на костре	craft	0	0	
+FernCampfireSalad	Салат из папоротника на костре	Блюда на костре	craft	0	0	
+BeetCampfireSalad	Свекольный салат на костре	Блюда на костре	craft	0	0	
+LargeBathMat	Большой коврик для ванной	Ванная	craft	0	0	
+Bathtub	Ванна	Ванная	craft	0	0	
+TowelRack	Вешалка для полотенец	Ванная	craft	0	0	
+Latrine	Деревянный туалет	Ванная	craft	0	0	
+SmallSink	Маленькая раковина	Ванная	craft	0	0	
+SmallBathMat	Небольшой Коврик для ванной	Ванная	craft	0	0	
+Sink	Раковина	Ванная	craft	0	0	
+Washboard	Стиральная доска	Ванная	craft	0	0	
+WashingMachine	Стиральная машина	Ванная	craft	0	0	
+Toilet	Туалет	Ванная	craft	0	0	
+StumpLatrine	Туалет из пня	Ванная	craft	0	0	
+LargeHangingBirchSign	Большая берёзовая вывеска	Вывески	craft	0	0	
+LargeStandingBirchSign	Большая берёзовая табличка	Вывески	craft	0	0	
+LargeHangingSaguaroSign	Большая вывеска из карнегии	Вывески	craft	0	0	
+LargeHangingHardwoodSign	Большая вывеска из лиственных пород	Вывески	craft	0	0	
+LargeHangingLumberSign	Большая вывеска из пиломатериалов	Вывески	craft	0	0	
+LargeHangingAshlarBasaltSign	Большая вывеска из резного базальта	Вывески	craft	0	0	
+LargeHangingAshlarGneissSign	Большая вывеска из резного гнейса	Вывески	craft	0	0	
+LargeHangingAshlarGraniteSign	Большая вывеска из резного гранита	Вывески	craft	0	0	
+LargeHangingAshlarLimestoneSign	Большая вывеска из резного известняка	Вывески	craft	0	0	
+LargeHangingAshlarStoneSign	Большая вывеска из резного камня	Вывески	craft	0	0	
+LargeHangingAshlarSandstoneSign	Большая вывеска из резного песчаника	Вывески	craft	0	0	
+LargeHangingAshlarShaleSign	Большая вывеска из резного сланца	Вывески	craft	0	0	
+LargeHangingCeibaSign	Большая вывеска из сейбы	Вывески	craft	0	0	
+LargeHangingRedwoodSign	Большая вывеска из секвойи	Вывески	craft	0	0	
+LargeHangingMortaredGraniteSign	Большая вывеска из строительного гранита	Вывески	craft	0	0	
+LargeHangingMortaredLimestoneSign	Большая вывеска из строительного известняка	Вывески	craft	0	0	
+LargeHangingMortaredStoneSign	Большая вывеска из строительного камня	Вывески	craft	0	0	
+LargeHangingMortaredSandstoneSign	Большая вывеска из строительного песчаника	Вывески	craft	0	0	
+LargeHangingSoftwoodSign	Большая вывеска из хвойных пород	Вывески	craft	0	0	
+LargeHangingJoshuaSign	Большая вывеска из юкки коротколистной	Вывески	craft	0	0	
+LargeHangingWoodSign	Большая деревянная вывеска	Вывески	craft	0	0	
+LargeStandingWoodSign	Большая деревянная табличка	Вывески	craft	0	0	
+LargeHangingOakSign	Большая дубовая вывеска	Вывески	craft	0	0	
+LargeStandingOakSign	Большая дубовая табличка	Вывески	craft	0	0	
+LargeHangingSpruceSign	Большая еловая вывеска	Вывески	craft	0	0	
+LargeStandingSpruceSign	Большая еловая табличка	Вывески	craft	0	0	
+LargeHangingCedarSign	Большая кедровая вывеска	Вывески	craft	0	0	
+LargeStandingCedarSign	Большая кедровая табличка	Вывески	craft	0	0	
+LargeHangingPalmSign	Большая пальмовая вывеска	Вывески	craft	0	0	
+LargeStandingPalmSign	Большая пальмовая табличка	Вывески	craft	0	0	
+LargeHangingFirSign	Большая пихтовая вывеска	Вывески	craft	0	0	
+LargeStandingFirSign	Большая пихтовая табличка	Вывески	craft	0	0	
+LargeStandingSaguaroSign	Большая табличка из карнегии	Вывески	craft	0	0	
+LargeStandingHardwoodSign	Большая табличка из лиственных пород	Вывески	craft	0	0	
+LargeStandingLumberSign	Большая табличка из пиломатериалов	Вывески	craft	0	0	
+LargeStandingAshlarBasaltSign	Большая табличка из резного базальта	Вывески	craft	0	0	
+LargeStandingAshlarGneissSign	Большая табличка из резного гнейса	Вывески	craft	0	0	
+LargeStandingAshlarGraniteSign	Большая табличка из резного гранита	Вывески	craft	0	0	
+LargeStandingAshlarLimestoneSign	Большая табличка из резного известняка	Вывески	craft	0	0	
+LargeStandingAshlarStoneSign	Большая табличка из резного камня	Вывески	craft	0	0	
+LargeStandingAshlarSandstoneSign	Большая табличка из резного песчаника	Вывески	craft	0	0	
+LargeStandingAshlarShaleSign	Большая табличка из резного сланца	Вывески	craft	0	0	
+LargeStandingCeibaSign	Большая табличка из сейбы	Вывески	craft	0	0	
+LargeStandingRedwoodSign	Большая табличка из секвойи	Вывески	craft	0	0	
+LargeStandingMortaredGraniteSign	Большая табличка из строительного гранита	Вывески	craft	0	0	
+LargeStandingMortaredLimestoneSign	Большая табличка из строительного известняка	Вывески	craft	0	0	
+LargeStandingMortaredStoneSign	Большая табличка из строительного камня	Вывески	craft	0	0	
+LargeStandingMortaredSandstoneSign	Большая табличка из строительного песчаника	Вывески	craft	0	0	
+LargeStandingSoftwoodSign	Большая табличка из хвойных пород	Вывески	craft	0	0	
+LargeStandingJoshuaSign	Большая табличка из юкки коротколистной	Вывески	craft	0	0	
+EngineerSign	Вывеска Инженера	Вывески	craft	0	0	
+MasonSign	Вывеска Каменщика	Вывески	craft	0	0	
+ShipwrightSign	Вывеска кораблестроителя	Вывески	craft	0	0	
+StoreSign	Вывеска магазина	Вывески	craft	0	0	
+BakerSign	Вывеска Пекаря	Вывески	craft	0	0	
+CarpenterSign	Вывеска Плотника	Вывески	craft	0	0	
+TailorSign	Вывеска Портного	Вывески	craft	0	0	
+FoodSign	Вывеска ресторана	Вывески	craft	0	0	
+FarmerSign	Вывеска Фермера	Вывески	craft	0	0	
+SmallHangingBirchSign	Маленькая берёзовая вывеска	Вывески	craft	0	0	
+SmallStandingBirchSign	Маленькая берёзовая табличка	Вывески	craft	0	0	
+SmallHangingSaguaroSign	Маленькая вывеска из карнегии	Вывески	craft	0	0	
+SmallHangingHardwoodSign	Маленькая вывеска из лиственных пород	Вывески	craft	0	0	
+SmallHangingLumberSign	Маленькая вывеска из пиломатериалов	Вывески	craft	0	0	
+SmallHangingAshlarBasaltSign	Маленькая вывеска из резного базальта	Вывески	craft	0	0	
+SmallHangingAshlarGneissSign	Маленькая вывеска из резного гнейса	Вывески	craft	0	0	
+SmallHangingAshlarGraniteSign	Маленькая вывеска из резного гранита	Вывески	craft	0	0	
+SmallHangingAshlarLimestoneSign	Маленькая вывеска из резного известняка	Вывески	craft	0	0	
+SmallHangingAshlarStoneSign	Маленькая вывеска из резного камня	Вывески	craft	0	0	
+SmallHangingAshlarSandstoneSign	Маленькая вывеска из резного песчаника	Вывески	craft	0	0	
+SmallHangingAshlarShaleSign	Маленькая вывеска из резного сланца	Вывески	craft	0	0	
+SmallHangingCeibaSign	Маленькая вывеска из сейбы	Вывески	craft	0	0	
+SmallHangingRedwoodSign	Маленькая вывеска из секвойи	Вывески	craft	0	0	
+SmallHangingMortaredGraniteSign	Маленькая вывеска из строительного гранита	Вывески	craft	0	0	
+SmallHangingMortaredLimestoneSign	Маленькая вывеска из строительного известняка	Вывески	craft	0	0	
+SmallHangingMortaredStoneSign	Маленькая вывеска из строительного камня	Вывески	craft	0	0	
+SmallHangingMortaredSandstoneSign	Маленькая вывеска из строительного песчаника	Вывески	craft	0	0	
+SmallHangingSoftwoodSign	Маленькая вывеска из хвойных пород	Вывески	craft	0	0	
+SmallHangingJoshuaSign	Маленькая вывеска из юкки коротколистной	Вывески	craft	0	0	
+SmallHangingWoodSign	Маленькая деревянная вывеска	Вывески	craft	0	0	
+SmallStandingWoodSign	Маленькая деревянная табличка	Вывески	craft	0	0	
+SmallHangingOakSign	Маленькая дубовая вывеска	Вывески	craft	0	0	
+SmallStandingOakSign	Маленькая дубовая табличка	Вывески	craft	0	0	
+SmallHangingSpruceSign	Маленькая еловая вывеска	Вывески	craft	0	0	
+SmallStandingSpruceSign	Маленькая еловая табличка	Вывески	craft	0	0	
+SmallHangingCedarSign	Маленькая кедровая вывеска	Вывески	craft	0	0	
+SmallStandingCedarSign	Маленькая кедровая табличка	Вывески	craft	0	0	
+SmallHangingPalmSign	Маленькая пальмовая вывеска	Вывески	craft	0	0	
+SmallStandingPalmSign	Маленькая пальмовая табличка	Вывески	craft	0	0	
+SmallHangingFirSign	Маленькая пихтовая вывеска	Вывески	craft	0	0	
+SmallStandingFirSign	Маленькая пихтовая табличка	Вывески	craft	0	0	
+SmallStandingSaguaroSign	Маленькая табличка из карнегии	Вывески	craft	0	0	
+SmallStandingHardwoodSign	Маленькая табличка из лиственных пород	Вывески	craft	0	0	
+SmallStandingLumberSign	Маленькая табличка из пиломатериалов	Вывески	craft	0	0	
+SmallStandingAshlarBasaltSign	Маленькая табличка из резного базальта	Вывески	craft	0	0	
+SmallStandingAshlarGneissSign	Маленькая табличка из резного гнейса	Вывески	craft	0	0	
+SmallStandingAshlarGraniteSign	Маленькая табличка из резного гранита	Вывески	craft	0	0	
+SmallStandingAshlarLimestoneSign	Маленькая табличка из резного известняка	Вывески	craft	0	0	
+SmallStandingAshlarStoneSign	Маленькая табличка из резного камня	Вывески	craft	0	0	
+SmallStandingAshlarSandstoneSign	Маленькая табличка из резного песчаника	Вывески	craft	0	0	
+SmallStandingAshlarShaleSign	Маленькая табличка из резного сланца	Вывески	craft	0	0	
+SmallStandingCeibaSign	Маленькая табличка из сейбы	Вывески	craft	0	0	
+SmallStandingRedwoodSign	Маленькая табличка из секвойи	Вывески	craft	0	0	
+SmallStandingMortaredGraniteSign	Маленькая табличка из строительного гранита	Вывески	craft	0	0	
+SmallStandingMortaredLimestoneSign	Маленькая табличка из строительного известняка	Вывески	craft	0	0	
+SmallStandingMortaredStoneSign	Маленькая табличка из строительного камня	Вывески	craft	0	0	
+SmallStandingMortaredSandstoneSign	Маленькая табличка из строительного песчаника	Вывески	craft	0	0	
+SmallStandingSoftwoodSign	Маленькая табличка из хвойных пород	Вывески	craft	0	0	
+SmallStandingJoshuaSign	Маленькая табличка из юкки коротколистной	Вывески	craft	0	0	
+HugeBannerSign	Огромная вывеска	Вывески	craft	0	0	
+HugeWoodenBannerSign	Огромная деревянная вывеска	Вывески	craft	0	0	
+HugeIronBannerSign	Огромная железная вывеска	Вывески	craft	0	0	
+HugeSteelBannerSign	Огромная стальная вывеска	Вывески	craft	0	0	
+HugeIronSign	Огромный железный знак	Вывески	craft	0	0	
+HugeSteelSign	Огромный стальной знак	Вывески	craft	0	0	
+HangingSteelMineSign	Стальная вывеска для шахты	Вывески	craft	0	0	
+HangingLongSteelSign	Стальная длинная вывеска	Вывески	craft	0	0	
+StandingLongSteelSign	Стальная длинная стела	Вывески	craft	0	0	
+HangingSteelShopSign	Стальная магазинная вывеска	Вывески	craft	0	0	
+HangingSteelFramedSign	Стальная обрамлённая вывеска	Вывески	craft	0	0	
+HangingSteelPlainSign	Стальная обычная вывеска	Вывески	craft	0	0	
+StandingSteelBrickSign	Стальная стела на кирпичном основании	Вывески	craft	0	0	
+StandingGlassSign	Стеклянная табличка	Вывески	craft	0	0	
+StreetSign	Уличный указатель	Вывески	craft	0	0	
+TastyTropicalPizza	Вкусная Тропическая Пицца	Выпечка	craft	0	0	
+LeavenedDough	Дрожжевое тесто	Выпечка	craft	0	0	
+RoastPumpkin	Жареная тыква	Выпечка	craft	0	0	
+BakedAgave	Запечённая агава	Выпечка	craft	0	0	
+BakedCorn	Запечённая кукуруза	Выпечка	craft	0	0	
+CamasBulbBake	Запечённая луковица камассии	Выпечка	craft	0	0	
+BakedBeet	Запечённая свекла	Выпечка	craft	0	0	
+BakedHeartOfPalm	Запечённая сердцевина пальмы	Выпечка	craft	0	0	
+BakedRoast	Запечённое жаркое	Выпечка	craft	0	0	
+BakedMeat	Запечённое мясо	Выпечка	craft	0	0	
+BakedTaro	Запечённый корень таро	Выпечка	craft	0	0	
+BakedTomato	Запеченный помидор	Выпечка	craft	0	0	
+PastryDough	Кондитерские изделия	Выпечка	craft	0	0	
+Flatbread	Лепёшка	Выпечка	craft	0	0	
+Macarons	Макарон	Выпечка	craft	0	0	
+SensuousSeaPizza	Морская Пицца	Выпечка	craft	0	0	
+MeatPie	Мясной пирог	Выпечка	craft	0	0	
+ElkWellington	Оленина «Веллингтон»	Выпечка	craft	0	0	
+Bearclaw	Пирог «Медвежий коготь»	Выпечка	craft	0	0	
+Pirozhok	Пирожок	Выпечка	craft	0	0	
+HeartyHometownPizza	Пицца в форме сердца	Выпечка	craft	0	0	
+WorldlyDonut	Пончик Мира	Выпечка	craft	0	0	
+FantasticForestPizza	Фантастическая лесная пицца	Выпечка	craft	0	0	
+StuffedTurkey	Фаршированная индейка	Выпечка	craft	0	0	
+FruitMuffin	Фруктовый кекс	Выпечка	craft	0	0	
+FruitTart	Фруктовый тарт	Выпечка	craft	0	0	
+Bread	Хлеб	Выпечка	craft	0	0	
+CamasBread	Хлеб с камассией	Выпечка	craft	0	0	
+HuckleberryFritter	Черничные Оладьи	Выпечка	craft	0	0	
+HuckleberryPie	Черничный пирог	Выпечка	craft	0	0	
+SheepMount	Голова барана	Гостиная	craft	0	0	
+BisonMount	Голова бизона	Гостиная	craft	0	0	
+ElkMount	Голова вапити	Гостиная	craft	0	0	
+GoatMount	Голова козы	Гостиная	craft	0	0	
+ElkGong	Гонг с вапити	Гостиная	craft	0	0	
+Couch	Диван	Гостиная	craft	0	0	
+NylonFutonCouch	Диван с нейлоновым футоном	Гостиная	craft	0	0	
+UpholsteredCouch	Диван с обивкой	Гостиная	craft	0	0	
+AshlarLimestoneFireplace	Камин из обработанного известняка	Гостиная	craft	0	0	
+AshlarBasaltFireplace	Камин из резного базальта	Гостиная	craft	0	0	
+AshlarGneissFireplace	Камин из резного гнейса	Гостиная	craft	0	0	
+AshlarGraniteFireplace	Камин из резного гранита	Гостиная	craft	0	0	
+AshlarStoneFireplace	Камин из резного камня	Гостиная	craft	0	0	
+AshlarSandstoneFireplace	Камин из резного песчаника	Гостиная	craft	0	0	
+AshlarShaleFireplace	Камин из резного сланца	Гостиная	craft	0	0	
+MortaredGraniteFireplace	Камин из строительного гранита	Гостиная	craft	0	0	
+MortaredLimestoneFireplace	Камин из строительного известняка	Гостиная	craft	0	0	
+MortaredStoneFireplace	Камин из строительного камня	Гостиная	craft	0	0	
+MortaredSandstoneFireplace	Камин из строительного песчаника	Гостиная	craft	0	0	
+CeramicTeaCup	Керамическая чашка для чая	Гостиная	craft	0	0	
+CeramicTray	Керамический поднос	Гостиная	craft	0	0	
+CeramicTeaPot	Керамический чайник	Гостиная	craft	0	0	
+BrickFireplace	Кирпичный камин	Гостиная	craft	0	0	
+Bookshelf	Книжный шкаф	Гостиная	craft	0	0	
+PaddedChair	Кресло	Гостиная	craft	0	0	
+ShelfCabinet	Сервант	Гостиная	craft	0	0	
+ElkStatuette	Статуэтка Вапити	Гостиная	craft	0	0	
+UpholsteredChair	Стул с обивкой	Гостиная	craft	0	0	
+ShojiDoor	Дверь в стиле сёдзи	Двери	craft	0	0	
+CorrugatedSteelDoor	Дверь из гофрированной стали	Двери	craft	0	0	
+CompositeOakDoor	Дверь из дубовых композитов	Двери	craft	0	0	
+CompositeSpruceDoor	Дверь из елового композита	Двери	craft	0	0	
+CompositeCedarDoor	Дверь из кедрового композита	Двери	craft	0	0	
+CompositeSaguaroDoor	Дверь из композита карнегии	Двери	craft	0	0	
+CompositeFirDoor	Дверь из композита пихты	Двери	craft	0	0	
+CompositeCeibaDoor	Дверь из композита сейбы	Двери	craft	0	0	
+CompositeRedwoodDoor	Дверь из композита секвойи	Двери	craft	0	0	
+CompositeSoftwoodDoor	Дверь из композита хвойных пород	Двери	craft	0	0	
+CompositeJoshuaDoor	Дверь из композита юкки коротколистной	Двери	craft	0	0	
+CompositeBirchDoor	Дверь из композитных берёзовых пиломатериалов	Двери	craft	0	0	
+CompositeLumberDoor	Дверь из композитов	Двери	craft	0	0	
+CompositeHardwoodDoor	Дверь из композитов лиственных пород	Двери	craft	0	0	
+FlatSteelDoor	Дверь из листовой стали	Двери	craft	0	0	
+HewnDoor	Дверь из обтёсанного дерева	Двери	craft	0	0	
+HewnHardwoodDoor	Дверь из обтёсанных лиственных пород	Двери	craft	0	0	
+HewnSoftwoodDoor	Дверь из обтёсанных хвойных пород	Двери	craft	0	0	
+CompositePalmDoor	Дверь из пальмовых композитов	Двери	craft	0	0	
+LumberDoor	Дверь из пиломатериалов	Двери	craft	0	0	
+HardwoodLumberDoor	Дверь из пиломатериалов лиственных пород	Двери	craft	0	0	
+SoftwoodLumberDoor	Дверь из пиломатериалов хвойных пород	Двери	craft	0	0	
+AshlarBasaltDoor	Дверь из резного базальта	Двери	craft	0	0	
+AshlarGneissDoor	Дверь из резного гнейса	Двери	craft	0	0	
+AshlarGraniteDoor	Дверь из резного гранита	Двери	craft	0	0	
+AshlarLimestoneDoor	Дверь из резного известняка	Двери	craft	0	0	
+AshlarStoneDoor	Дверь из резного камня	Двери	craft	0	0	
+AshlarSandstoneDoor	Дверь из резного песчаника	Двери	craft	0	0	
+AshlarShaleDoor	Дверь из резного сланца	Двери	craft	0	0	
+CorrugatedSteelFenceDoor	Дверь из решетки гофрированной стали	Двери	craft	0	0	
+AdobeDoor	Дверь из самана	Двери	craft	0	0	
+MortaredGraniteDoor	Дверь из строительного гранита	Двери	craft	0	0	
+MortaredLimestoneDoor	Дверь из строительного известняка	Двери	craft	0	0	
+MortaredStoneDoor	Дверь из строительного камня	Двери	craft	0	0	
+MortaredSandstoneDoor	Дверь из строительного песчаника	Двери	craft	0	0	
+WoodenSlidingDoor	Деревянная раздвижная дверь	Двери	craft	0	0	
+LargeLumberDoor	Деревянные ворота	Двери	craft	0	0	
+LargeWindowedLumberDoor	Деревянные ворота с окошками	Двери	craft	0	0	
+FancyHewnDoor	Изящная обтесанная дверь	Двери	craft	0	0	
+LargeCorrugatedSteelDoor	Рольставни	Двери	craft	0	0	
+FramedGlassDoor	Стеклянная дверь	Двери	craft	0	0	
+AtlasBook	Атлас	Декор	craft	0	0	
+BananaRug	Банановый коврик	Декор	craft	0	0	
+RugLarge	Большой ковёр	Декор	craft	0	0	
+PlantVase	Ваза для растений	Декор	craft	0	0	
+SwirlVase	Вихревая ваза	Декор	craft	0	0	
+RotatingCube	Вращающийся куб	Декор	craft	0	0	
+TallLimestonePot	Высокий известняковый горшок	Декор	craft	0	0	
+GalaxyVase	Галактическая ваза	Декор	craft	0	0	
+StandingClayPot	Глиняный горшок	Декор	craft	0	0	
+Tapestry	Гобелен	Декор	craft	0	0	
+TapestrySunset	Гобелен с закатом	Декор	craft	0	0	
+TapestryFish	Гобелен с рыбой	Декор	craft	0	0	
+HardwoodDoubleShelf	Двухъярусная полка из лиственных пород	Декор	craft	0	0	
+SoftwoodDoubleShelf	Двухъярусная полка из хвойных пород	Декор	craft	0	0	
+DecorativeHangingBuoy	Декоративный подвесной буй	Декор	craft	0	0	
+DecorativeLifePreserver	Декоративный спасательный круг	Декор	craft	0	0	
+DecorativeGlassBuoyYellow	Декоративный стеклянный жёлтый буй	Декор	craft	0	0	
+DecorativeGlassBuoyGreen	Декоративный стеклянный зеленый буй	Декор	craft	0	0	
+DecorativeGlassBuoyRed	Декоративный стеклянный красный буй	Декор	craft	0	0	
+DecorativeGlassBuoyBlue	Декоративный стеклянный синий буй	Декор	craft	0	0	
+DecorativeGlassBuoyViolet	Декоративный стеклянный фиолетовый буй	Декор	craft	0	0	
+DecorativeShipWheel	Декоративный штурвал	Декор	craft	0	0	
+DecorativeAnchor	Декоративный якорь	Декор	craft	0	0	
+WoodDoubleShelf	Деревянная двухъярусная полка	Декор	craft	0	0	
+LongBasicWoodShelf	Длинная базовая деревянная полка	Декор	craft	0	0	
+LongBasicHardwoodShelf	Длинная базовая полка из лиственных пород	Декор	craft	0	0	
+LongBasicSoftwoodShelf	Длинная базовая полка из хвойных пород	Декор	craft	0	0	
+LongHardwoodLumberShelf	Длинная полка из композитных пиломатериалов лиственных пород	Декор	craft	0	0	
+LongWoodVeneerShelf	Длинная полка из композитов со шпоном	Декор	craft	0	0	
+LongHardwoodVeneerShelf	Длинная полка из лиственных композитов со шпоном	Декор	craft	0	0	
+LongLumberShelf	Длинная полка из пиломатериалов	Декор	craft	0	0	
+LongSoftwoodVeneerShelf	Длинная полка из хвойных композитов со шпоном	Декор	craft	0	0	
+LongSoftwoodLumberShelf	Длинная полка из хвойных пиломатериалов	Декор	craft	0	0	
+LongSteelShelf	Длинная стальная полка	Декор	craft	0	0	
+LongThinWoodVeneerShelf	Длинная тонкая полка из композитов со шпоном	Декор	craft	0	0	
+LongThinHardwoodVeneerShelf	Длинная тонкая полка из лиственных композитов со шпоном	Декор	craft	0	0	
+LongThinSoftwoodVeneerShelf	Длинная тонкая полка из хвойных композитов со шпоном	Декор	craft	0	0	
+PlanterPotSquare	Квадратный горшок	Декор	craft	0	0	
+SquareLumberPot	Квадратный деревянный горшок	Декор	craft	0	0	
+AnatomyBook	Книга по анатомии	Декор	craft	0	0	
+BotanicalBook	Книга по ботанике	Декор	craft	0	0	
+GoldTrimBook	Книга с золотой рамкой	Декор	craft	0	0	
+ShortCurvedWoodVeneerShelf	Короткая изогнутая полка из композитных пиломатериалов со шпоном	Декор	craft	0	0	
+ShortCurvedHardwoodVeneerShelf	Короткая изогнутая полка из лиственных композитов со шпоном	Декор	craft	0	0	
+ShortCurvedSoftwoodVeneerShelf	Короткая изогнутая полка из хвойных композитов со шпоном	Декор	craft	0	0	
+ShortBasicWoodShelf	Короткая обычная деревянная полка	Декор	craft	0	0	
+ShortBasicHardwoodShelf	Короткая обычная полка из лиственных пород дерева	Декор	craft	0	0	
+ShortBasicSoftwoodShelf	Короткая обычная полка из хвойных пород дерева	Декор	craft	0	0	
+ShortWoodVeneerShelf	Короткая полка из композитных пиломатериалов со шпоном	Декор	craft	0	0	
+ShortHardwoodVeneerShelf	Короткая полка из лиственных композитов со шпоном	Декор	craft	0	0	
+ShortSoftwoodVeneerShelf	Короткая полка из хвойных композитов со шпоном	Декор	craft	0	0	
+ShortSteelShelf	Короткая стальная полка	Декор	craft	0	0	
+ShortThinWoodVeneerShelf	Короткая тонкая полка из композитных пиломатериалов со шпоном	Декор	craft	0	0	
+ShortThinHardwoodVeneerShelf	Короткая тонкая полка из лиственных композитов со шпоном	Декор	craft	0	0	
+ShortThinSoftwoodVeneerShelf	Короткая тонкая полка из хвойных композитов со шпоном	Декор	craft	0	0	
+RedVase	Красная ваза	Декор	craft	0	0	
+PlanterPotRound	Круглый горшок	Декор	craft	0	0	
+SmallClayPot	Маленький глиняный горшок	Декор	craft	0	0	
+RugSmall	Маленький ковёр	Декор	craft	0	0	
+SmallSteelPot	Маленький стальной котел	Декор	craft	0	0	
+Orrery	Модель мира	Декор	craft	0	0	
+SmallFacetedSteelPot	Небольшой гранёный стальной горшок	Декор	craft	0	0	
+SmallRoughLimestonePot	Небольшой грубоватый известняковый горшок	Декор	craft	0	0	
+SmallRoughBasaltPot	Небольшой грубый базальтовый горшок	Декор	craft	0	0	
+SmallSquareBasaltPot	Небольшой квадратный базальтовый горшок	Декор	craft	0	0	
+SmallSquareClayPot	Небольшой квадратный глиняный горшок	Декор	craft	0	0	
+SmallSquareLimestonePot	Небольшой квадратный горшок из известняка	Декор	craft	0	0	
+SmallRoundLimestonePot	Небольшой круглый горшок из известняка	Декор	craft	0	0	
+OrangeVase	Оранжевая ваза	Декор	craft	0	0	
+LongFloatingWoodShelf	Парящая длинная полка из дерева	Декор	craft	0	0	
+LongFloatingHardwoodShelf	Парящая длинная полка из лиственных пород	Декор	craft	0	0	
+LongFloatingSoftwoodShelf	Парящая длинная полка из хвойных пород	Декор	craft	0	0	
+ShortFloatingWoodShelf	Парящая короткая полка из дерева	Декор	craft	0	0	
+ShortFloatingHardwoodShelf	Парящая короткая полка из лиственных пород дерева	Декор	craft	0	0	
+ShortFloatingSoftwoodShelf	Парящая короткая полка из хвойных пород дерева	Декор	craft	0	0	
+Hourglass	Песочные часы	Декор	craft	0	0	
+HangingBasket	Подвесной горшок	Декор	craft	0	0	
+PeriodicTablePoster	Постер с Периодической Таблицей Элементов	Декор	craft	0	0	
+RedwoodsPoster	Постер с секвойями	Декор	craft	0	0	
+CartBlueprintPoster	Постер с чертежом тележки	Декор	craft	0	0	
+ElectionPoster	Предвыборный плакат	Декор	craft	0	0	
+RugMedium	Средний ковёр	Декор	craft	0	0	
+StandingBasaltPot	Стоящий базальтовый горшок	Декор	craft	0	0	
+ParticipationTrophy	Трофей за участие	Декор	craft	0	0	
+PurpleVase	Фиолетовая ваза	Декор	craft	0	0	
+CottonStreamerStars	Хлопковая лента из флажков со звездами	Декор	craft	0	0	
+CottonStreamerStripes	Хлопковая лента флажков с полосками	Декор	craft	0	0	
+StuffedAlligator	Чучело аллигатора	Декор	craft	0	0	
+StuffedBison	Чучело бизона	Декор	craft	0	0	
+StuffedElk	Чучело вапити	Декор	craft	0	0	
+StuffedWolf	Чучело волка	Декор	craft	0	0	
+StuffedGoat	Чучело козы	Декор	craft	0	0	
+StuffedJaguar	Чучело ягуара	Декор	craft	0	0	
+BisonPelt	Шкура бизона	Декор	craft	0	0	
+WolfPelt	Шкура волка	Декор	craft	0	0	
+HarePelt	Шкура зайца	Декор	craft	0	0	
+FoxPelt	Шкура лисы	Декор	craft	0	0	
+DeerPelt	Шкура оленя	Декор	craft	0	0	
+EcoBook	Eco - книга	Декор	craft	0	0	
+LargePaperLantern	Большой бумажный фонарь	Для улицы	craft	0	0	
+LargeNylonBuntingYellow	Большой нейлоновый жёлтый флаг	Для улицы	craft	0	0	
+LargeNylonBuntingGreen	Большой нейлоновый зеленый флаг	Для улицы	craft	0	0	
+LargeNylonBuntingPurple	Большой нейлоновый фиолетовый флаг	Для улицы	craft	0	0	
+LargeFestivePaperLantern	Большой праздничный бумажный фонарь	Для улицы	craft	0	0	
+LargeCottonBuntingRegal	Большой хлопковый королевский флаг	Для улицы	craft	0	0	
+LargeCottonBuntingRed	Большой хлопковый красный флаг	Для улицы	craft	0	0	
+LargeCottonBuntingFestive	Большой хлопковый праздничный флаг	Для улицы	craft	0	0	
+LargeCottonBuntingVibrant	Большой хлопковый яркий флаг	Для улицы	craft	0	0	
+Kite	Воздушный змей	Для улицы	craft	0	0	
+FishKites	Воздушный змей в виде рыб	Для улицы	craft	0	0	
+GraniteSpiralFountain	Гранитный спиральный фонтан	Для улицы	craft	0	0	
+GraniteTerraceFountain	Гранитный фонтан для террасы	Для улицы	craft	0	0	
+RusticWindowPlanter	Деревенский горшок для окна	Для улицы	craft	0	0	
+WoodPlaque	Деревянная Наградная доска	Для улицы	craft	0	0	
+WoodWindowPlanter	Деревянный горшок для окна	Для улицы	craft	0	0	
+FriendlyScarecrow	Дружелюбное пугало	Для улицы	craft	0	0	
+Brazier	Жаровня	Для улицы	craft	0	0	
+OrnateWoodPlaque	Изящная деревянная Наградная доска	Для улицы	craft	0	0	
+OrnateStonePlaque	Изящная каменная Наградная доска	Для улицы	craft	0	0	
+OrnateCastIronPlaque	Изящная чугунная Наградная доска	Для улицы	craft	0	0	
+StoneBrazier	Каменная жаровня	Для улицы	craft	0	0	
+StonePlaque	Каменная Наградная доска	Для улицы	craft	0	0	
+WindowShuttersLeft	Левый сегмент жалюзи	Для улицы	craft	0	0	
+SmallPaperLantern	Маленький бумажный фонарь	Для улицы	craft	0	0	
+SmallNylonBuntingYellow	Маленький нейлоновый жёлтый флаг	Для улицы	craft	0	0	
+SmallNylonBuntingGreen	Маленький нейлоновый зеленый флаг	Для улицы	craft	0	0	
+SmallNylonBuntingPurple	Маленький нейлоновый фиолетовый флаг	Для улицы	craft	0	0	
+AshlarSmallBasaltFountain	Маленький фонтан из резного базальта	Для улицы	craft	0	0	
+AshlarSmallGneissFountain	Маленький фонтан из резного гнейса	Для улицы	craft	0	0	
+AshlarSmallGraniteFountain	Маленький фонтан из резного гранита	Для улицы	craft	0	0	
+AshlarSmallLimestoneFountain	Маленький фонтан из резного известняка	Для улицы	craft	0	0	
+AshlarSmallStoneFountain	Маленький фонтан из резного камня	Для улицы	craft	0	0	
+AshlarSmallSandstoneFountain	Маленький фонтан из резного песчаника	Для улицы	craft	0	0	
+AshlarSmallShaleFountain	Маленький фонтан из резного сланца	Для улицы	craft	0	0	
+SmallCottonBuntingRegal	Маленький хлопковый королевский флаг	Для улицы	craft	0	0	
+SmallCottonBuntingRed	Маленький хлопковый красный флаг	Для улицы	craft	0	0	
+SmallCottonBuntingFestive	Маленький хлопковый праздничный флаг	Для улицы	craft	0	0	
+SmallCottonBuntingVibrant	Маленький хлопковый яркий флаг	Для улицы	craft	0	0	
+PlasticOutdoorBench	Пластиковая лавка для улицы	Для улицы	craft	0	0	
+PlasticWindowPlanter	Пластиковый горшок для окна	Для улицы	craft	0	0	
+PlasticOutdoorTable	Пластиковый стол для улицы	Для улицы	craft	0	0	
+PlasticOutdoorChair	Пластиковый стул для улицы	Для улицы	craft	0	0	
+WindowShuttersRight	Правый сегмент жалюзи	Для улицы	craft	0	0	
+KoiPond	Пруд с Кои	Для улицы	craft	0	0	
+Scarecrow	Пугало	Для улицы	craft	0	0	
+GardenPond	Садовый пруд	Для улицы	craft	0	0	
+TikiTorch	Садовый Факел Тики	Для улицы	craft	0	0	
+ModernDoubleStreetLight	Современный двойной уличный фонарь	Для улицы	craft	0	0	
+ModernStreetLight	Современный уличный фонарь	Для улицы	craft	0	0	
+SteelSearchlight	Стальной прожектор	Для улицы	craft	0	0	
+LimestoneBisonStatue	Статуя бизона из известняка	Для улицы	craft	0	0	
+LimestoneWolfStatue	Статуя волка из известняка	Для улицы	craft	0	0	
+LimestoneOtterStatue	Статуя выдры из известняка	Для улицы	craft	0	0	
+LimestoneOwlStatue	Статуя совы из известняка	Для улицы	craft	0	0	
+Streetlamp	Уличный фонарь	Для улицы	craft	0	0	
+AshlarLargeBasaltFountain	Фонтан из резного базальта	Для улицы	craft	0	0	
+AshlarLargeGneissFountain	Фонтан из резного гнейса	Для улицы	craft	0	0	
+AshlarLargeGraniteFountain	Фонтан из резного гранита	Для улицы	craft	0	0	
+AshlarLargeLimestoneFountain	Фонтан из резного известняка	Для улицы	craft	0	0	
+AshlarLargeStoneFountain	Фонтан из резного камня	Для улицы	craft	0	0	
+AshlarLargeSandstoneFountain	Фонтан из резного песчаника	Для улицы	craft	0	0	
+AshlarLargeShaleFountain	Фонтан из резного сланца	Для улицы	craft	0	0	
+WindowShuttersCenter	Центральный сегмент жалюзи	Для улицы	craft	0	0	
+CastIronPlaque	Чугунная наградная табличка	Для улицы	craft	0	0	
+AsphaltConcrete	Асфальтобетон	Дороги	craft	0	0	
+StoneRoad	Каменная дорога	Дороги	craft	0	0	
+CrushedMixedRock	Дробленый Смешанный Камень	Дробление	craft	0	0	
+CrushedSlag	Дроблёный шлак	Дробление	craft	0	0	
+IronConcentrate	Концентрат железа	Дробление	craft	0	0	
+GoldConcentrate	Концентрат золота	Дробление	craft	0	0	
+CopperConcentrate	Концентрат меди	Дробление	craft	0	0	
+CrushedGneiss	Щебень из гнейса	Дробление	craft	0	0	
+Gasoline	Бензин	Жидкости	craft	0	0	
+Biodiesel	Биодизель	Жидкости	craft	0	0	
+Barrel	Бочка	Жидкости	craft	0	0	
+Petroleum	Нефть	Жидкости	craft	0	0	
+NitricAcid	Азотная кислота	Изделия	craft	0	0	
+SoilSampler	Анализатор почвы	Изделия	craft	0	0	
+Rebar	Арматура	Изделия	craft	0	0	
+BasicCircuit	Базовая электросхема	Изделия	craft	0	0	
+WhitePowder	Белый порошок	Изделия	craft	0	0	
+LargeWoodenShipFrame	Большой деревянный каркас корабля	Изделия	craft	0	0	
+LargeMetalShipFrame	Большой металлический каркас корабля	Изделия	craft	0	0	
+Paper	Бумага	Изделия	craft	0	0	
+BlastingCap	Взрыватель	Изделия	craft	0	0	
+Screws	Винты	Изделия	craft	0	0	
+WaxedPaper	Вощеная бумага	Изделия	craft	0	0	
+Nail	Гвоздь	Изделия	craft	0	0	
+CopperHydroxide	Гидроксид меди	Изделия	craft	0	0	
+ClayMold	Глиняная форма	Изделия	craft	0	0	
+CyanPowder	Голубой порошок	Изделия	craft	0	0	
+CoarseStone	Грубый камень	Изделия	craft	0	0	
+CombustionEngine	Двигатель внутреннего сгорания	Изделия	craft	0	0	
+WoodenMold	Деревянная форма	Изделия	craft	0	0	
+WoodenGear	Деревянная шестерня	Изделия	craft	0	0	
+WoodenOar	Деревянное весло	Изделия	craft	0	0	
+WoodenWheel	Деревянное колесо	Изделия	craft	0	0	
+WoodenHullPlanks	Деревянные доски обшивки корпуса	Изделия	craft	0	0	
+WoodenKeel	Деревянный Киль	Изделия	craft	0	0	
+WoodenRudder	Деревянный руль	Изделия	craft	0	0	
+Board	Доска	Изделия	craft	0	0	
+HardwoodBoard	Доска из лиственных пород	Изделия	craft	0	0	
+SoftwoodBoard	Доска из хвойных пород	Изделия	craft	0	0	
+Charcoal	Древесный уголь	Изделия	craft	0	0	
+Dowel	Дюбель	Изделия	craft	0	0	
+IronAxle	Железная ось	Изделия	craft	0	0	
+IronPlate	Железная пластина	Изделия	craft	0	0	
+IronGear	Железная шестерня	Изделия	craft	0	0	
+IronWheel	Железное колесо	Изделия	craft	0	0	
+IronHullSheet	Железные листы обшивки корпуса	Изделия	craft	0	0	
+IronSawBlade	Железный пильный диск	Изделия	craft	0	0	
+IronAnchor	Железный якорь	Изделия	craft	0	0	
+YellowPowder	Желтый порошок	Изделия	craft	0	0	
+MillStone	Жернов	Изделия	craft	0	0	
+Rivet	Заклёпка	Изделия	craft	0	0	
+DirtRamp	Земляная рампа	Изделия	craft	0	0	
+GoldWiring	Золотой провод	Изделия	craft	0	0	
+InsulatedCopperWiring	Изолированная медная проводка	Изделия	craft	0	0	
+CeramicMold	Керамическая форма	Изделия	craft	0	0	
+Valve	Клапан	Изделия	craft	0	0	
+LeatherHide	Кожа	Изделия	craft	0	0	
+HomesteadClaimStake	Колышек землемера Усадьбы	Изделия	craft	0	0	
+Compost	Компост	Изделия	craft	0	0	
+HempMooringRope	Конопляный причальный канат	Изделия	craft	0	0	
+Gearbox	Коробка передач	Изделия	craft	0	0	
+Boiler	Котёл	Изделия	craft	0	0	
+CookingUtensils	Кухонная утварь	Изделия	craft	0	0	
+LightBulb	Лампочка	Изделия	craft	0	0	
+LinenYarn	Льняная пряжа	Изделия	craft	0	0	
+LinenFabric	Льняная ткань	Изделия	craft	0	0	
+FlaxFiber	Льняное волокно	Изделия	craft	0	0	
+Magnet	Магнит	Изделия	craft	0	0	
+SmallWoodenShipFrame	Маленький деревянный каркас корабля	Изделия	craft	0	0	
+OilPaint	Масляная краска	Изделия	craft	0	0	
+CopperPlate	Медная пластина	Изделия	craft	0	0	
+CopperWiring	Медный провод	Изделия	craft	0	0	
+MetalKeel	Металлический киль	Изделия	craft	0	0	
+MetalRudder	Металлический руль	Изделия	craft	0	0	
+FurPelt	Мех	Изделия	craft	0	0	
+Garbage	Мусор	Изделия	craft	0	0	
+PrintingSupplies	Набор для печати	Изделия	craft	0	0	
+ArtSupplies	Набор художника	Изделия	craft	0	0	
+Nylon	Нейлон	Изделия	craft	0	0	
+NylonThread	Нейлоновая нить	Изделия	craft	0	0	
+NylonFabric	Нейлоновая ткань	Изделия	craft	0	0	
+NylonMooringRope	Нейлоновый причальный канат	Изделия	craft	0	0	
+IronOxide	Оксид железа	Изделия	craft	0	0	
+Quicklime	Оксид кальция	Изделия	craft	0	0	
+BasePaint	Основа для краски	Изделия	craft	0	0	
+Paraffin	Парафин	Изделия	craft	0	0	
+Plastic	Пластик	Изделия	craft	0	0	
+CameraFilm	Пленка камеры	Изделия	craft	0	0	
+Substrate	Подложка	Изделия	craft	0	0	
+PolishingPaste	Полировальная паста	Изделия	craft	0	0	
+BlackPowder	Порох	Изделия	craft	0	0	
+PortableSteamEngine	Портативный паровой двигатель	Изделия	craft	0	0	
+Piston	Поршень	Изделия	craft	0	0	
+Fuse	Предохранитель	Изделия	craft	0	0	
+AdvancedCircuit	Продвинутая электросхема	Изделия	craft	0	0	
+MagentaPowder	Пурпурный порошок	Изделия	craft	0	0	
+Radiator	Радиатор	Изделия	craft	0	0	
+RubberWheel	Резиновое колесо	Изделия	craft	0	0	
+Servo	Сервопривод	Изделия	craft	0	0	
+SulfuricAcid	Серная кислота	Изделия	craft	0	0	
+MeshFilter	Сетчатый фильтр	Изделия	craft	0	0	
+BluePowder	Синий порошок	Изделия	craft	0	0	
+SyntheticRubber	Синтетическая резина	Изделия	craft	0	0	
+Lubricant	Смазка	Изделия	craft	0	0	
+MediumWoodenShipFrame	Средний деревянный каркас корабля	Изделия	craft	0	0	
+MediumMetalShipFrame	Средний металлический каркас корабля	Изделия	craft	0	0	
+SteelGearbox	Стальная коробка передач	Изделия	craft	0	0	
+SteelAxle	Стальная ось	Изделия	craft	0	0	
+SteelPlate	Стальная пластина	Изделия	craft	0	0	
+SteelSpring	Стальная пружина	Изделия	craft	0	0	
+SteelGear	Стальная шестерня	Изделия	craft	0	0	
+SteelSawBlade	Стальной пильный диск	Изделия	craft	0	0	
+SharpeningSteel	Стальной точильный брусок	Изделия	craft	0	0	
+Fiberglass	Стекловолокно	Изделия	craft	0	0	
+GlassLens	Стеклянная линза	Изделия	craft	0	0	
+ShornWool	Стриженная шерсть	Изделия	craft	0	0	
+Mortar	Строительный раствор	Изделия	craft	0	0	
+WetBrick	Сырой кирпич	Изделия	craft	0	0	
+HeatSink	Теплообменник	Изделия	craft	0	0	
+Whetstone	Точильный камень	Изделия	craft	0	0	
+CharcoalPowder	Угольный порошок	Изделия	craft	0	0	
+CarbonFilter	Угольный фильтр	Изделия	craft	0	0	
+FishingPole	Удочка	Изделия	craft	0	0	
+AdvancedCombustionEngine	Улучшенный двигатель внутреннего сгорания	Изделия	craft	0	0	
+CottonThread	Хлопковая нить	Изделия	craft	0	0	
+CottonFabric	Хлопковая ткань	Изделия	craft	0	0	
+CottonLint	Хлопковое волокно	Изделия	craft	0	0	
+Canvas	Холст	Изделия	craft	0	0	
+ColoredPowder	Цветной порошок	Изделия	craft	0	0	
+CelluloseFiber	Целлюлозное волокно	Изделия	craft	0	0	
+Cement	Цемент	Изделия	craft	0	0	
+Ink	Чернила	Изделия	craft	0	0	
+GoldFlakes	Чешуйки золота	Изделия	craft	0	0	
+WoolYarn	Шерстяная пряжа	Изделия	craft	0	0	
+WoolFabric	Шерстяная ткань	Изделия	craft	0	0	
+ElectricMotor	Электродвигатель	Изделия	craft	0	0	
+ElectroStaticFilter	Электростатический фильтр	Изделия	craft	0	0	
+Epoxy	Эпоксидная смола	Изделия	craft	0	0	
+Ethanol	Этанол	Изделия	craft	0	0	
+DumpsterCompost	Бункер для компоста	Изоляция	craft	0	0	
+DumpsterRecycle	Бункер для переработки отходов	Изоляция	craft	0	0	
+WoodenDumpster	Деревянный бункер для мусора	Изоляция	craft	0	0	
+PrimitiveDump	Куча мусора	Изоляция	craft	0	0	
+DumpsterGarbage	Мусорный бункер	Изоляция	craft	0	0	
+PrimitiveBin	Примитивный мусорный бак	Изоляция	craft	0	0	
+ModernCompostBin	Современный бак для компоста	Изоляция	craft	0	0	
+ModernRecyclingBin	Современный бак для переработки отходов	Изоляция	craft	0	0	
+ModernGarbageBin	Современный мусорный бак	Изоляция	craft	0	0	
+SteelBin	Стальной бак	Изоляция	craft	0	0	
+BeanPaste	Бобовая паста	Ингредиенты	craft	0	0	
+Yeast	Дрожжи	Ингредиенты	craft	0	0	
+CerealGerm	Зародыш зерна	Ингредиенты	craft	0	0	
+Cornmeal	Кукурузная мука	Ингредиенты	craft	0	0	
+FlaxseedOil	Льняное масло	Ингредиенты	craft	0	0	
+Oil	Масло	Ингредиенты	craft	0	0	
+InfusedOil	Масляный настой	Ингредиенты	craft	0	0	
+Flour	Мука	Ингредиенты	craft	0	0	
+AcornPowder	Мука из желудей	Ингредиенты	craft	0	0	
+MeatStock	Мясной бульон	Ингредиенты	craft	0	0	
+VegetableStock	Овощной бульон	Ингредиенты	craft	0	0	
+BoiledRice	Отварной рис	Ингредиенты	craft	0	0	
+CamasPaste	Паста из камассии	Ингредиенты	craft	0	0	
+SimpleSyrup	Простой сироп	Ингредиенты	craft	0	0	
+RiceNoodles	Рисовая лапша	Ингредиенты	craft	0	0	
+RiceFlour	Рисовая мука	Ингредиенты	craft	0	0	
+Tallow	Сало	Ингредиенты	craft	0	0	
+Sugar	Сахар	Ингредиенты	craft	0	0	
+SunCheese	Сыр из семечек подсолнуха	Ингредиенты	craft	0	0	
+HuckleberryExtract	Экстракт черники	Ингредиенты	craft	0	0	
+Chainsaw	Бензопила	Инструменты	craft	0	0	
+TruckFlatbed	Бортовой кузов грузовика	Инструменты	craft	0	0	
+SteamTruckFlatbed	Бортовой кузов парового грузовика	Инструменты	craft	0	0	
+WoodenShovel	Деревянная лопата	Инструменты	craft	0	0	
+WoodenHoe	Деревянная тяпка	Инструменты	craft	0	0	
+WoodenBow	Деревянный лук	Инструменты	craft	0	0	
+WoodenPaintSprayer	Деревянный распылитель краски	Инструменты	craft	0	0	
+RemoteDetonator	Дистанционный детонатор	Инструменты	craft	0	0	
+SteamTractorHarvester	Жатка парового трактора	Инструменты	craft	0	0	
+IronPickaxe	Железная кирка	Инструменты	craft	0	0	
+IronShovel	Железная лопата	Инструменты	craft	0	0	
+IronRoadTool	Железная трамбовка	Инструменты	craft	0	0	
+IronHoe	Железная тяпка	Инструменты	craft	0	0	
+IronMachete	Железное мачете	Инструменты	craft	0	0	
+IronRockDrill	Железный геологический бур	Инструменты	craft	0	0	
+IronHammer	Железный молоток	Инструменты	craft	0	0	
+IronPaintSprayer	Железный распылитель краски	Инструменты	craft	0	0	
+IronSickle	Железный серп	Инструменты	craft	0	0	
+IronAxe	Железный топор	Инструменты	craft	0	0	
+RecurveBow	Изогнутый лук	Инструменты	craft	0	0	
+ClaimTool	Инструмент землемера	Инструменты	craft	0	0	
+StonePickaxe	Каменная кирка	Инструменты	craft	0	0	
+StoneRoadTool	Каменная трамбовка	Инструменты	craft	0	0	
+StoneMachete	Каменное мачете	Инструменты	craft	0	0	
+StoneHammer	Каменный молоток	Инструменты	craft	0	0	
+StoneSickle	Каменный серп	Инструменты	craft	0	0	
+StoneAxe	Каменный топор	Инструменты	craft	0	0	
+SteamTractorScoop	Ковш парового трактора	Инструменты	craft	0	0	
+CompositeBow	Композитный лук	Инструменты	craft	0	0	
+SteamTractorTreeCutter	Лесорез парового трактора	Инструменты	craft	0	0	
+FlaxTrawlerNet	Льняная сеть Траулера	Инструменты	craft	0	0	
+NylonTrawlerNet	Нейлоновая сеть Траулера	Инструменты	craft	0	0	
+SteamTractorPlow	Плуг парового трактора	Инструменты	craft	0	0	
+TruckDumpsterLoader	Портальный погрузчик	Инструменты	craft	0	0	
+HandheldCamera	Портативная камера	Инструменты	craft	0	0	
+SettlementHandFlag	Ручной флаг поселения	Инструменты	craft	0	0	
+TruckGarbageCollector	Сборщик мусора для грузовика	Инструменты	craft	0	0	
+SteamTruckGarbageCollector	Сборщик мусора для парового грузовика	Инструменты	craft	0	0	
+SteamTractorSower	Сеялка парового трактора	Инструменты	craft	0	0	
+NorseAxe	Скандинавский топор	Инструменты	craft	0	0	
+ModernPickaxe	Современная кирка	Инструменты	craft	0	0	
+ModernScythe	Современная коса	Инструменты	craft	0	0	
+ModernShovel	Современная лопата	Инструменты	craft	0	0	
+ModernHoe	Современная тяпка	Инструменты	craft	0	0	
+ModernMachete	Современное мачете	Инструменты	craft	0	0	
+ModernRockDrill	Современный геологический бур	Инструменты	craft	0	0	
+ModernHammer	Современный молоток	Инструменты	craft	0	0	
+ModernPaintSprayer	Современный распылитель краски	Инструменты	craft	0	0	
+ModernAxe	Современный топор	Инструменты	craft	0	0	
+SteelPickaxe	Стальная кирка	Инструменты	craft	0	0	
+SteelShovel	Стальная лопата	Инструменты	craft	0	0	
+SteelHoe	Стальная тяпка	Инструменты	craft	0	0	
+SteelMachete	Стальное мачете	Инструменты	craft	0	0	
+SteelHammer	Стальной молоток	Инструменты	craft	0	0	
+SteelSickle	Стальной серп	Инструменты	craft	0	0	
+SteelAxe	Стальной топор	Инструменты	craft	0	0	
+Arrow	Стрела	Инструменты	craft	0	0	
+Torch	Факел	Инструменты	craft	0	0	
+AgricultureResearchPaperBasic	Базовое исследование по сельскому хозяйству	Исследования	craft	0	0	
+GatheringResearchPaperBasic	Базовое исследование по собирательству	Исследования	craft	0	0	
+GeologyResearchPaperBasic	Исследование по базовой геологии	Исследования	craft	0	0	
+DendrologyResearchPaperBasic	Исследование по базовой дендрологии	Исследования	craft	0	0	
+CulinaryResearchPaperBasic	Исследование по базовой кулинарии	Исследования	craft	0	0	
+MetallurgyResearchPaperBasic	Исследование по базовой металлургии	Исследования	craft	0	0	
+GeologyResearchPaperAdvanced	Исследование по продвинутой геологии	Исследования	craft	0	0	
+DendrologyResearchPaperAdvanced	Исследование по продвинутой дендрологии	Исследования	craft	0	0	
+CulinaryResearchPaperAdvanced	Исследование по продвинутой кулинарии	Исследования	craft	0	0	
+MetallurgyResearchPaperAdvanced	Исследование по продвинутой металлургии	Исследования	craft	0	0	
+EngineeringResearchPaperAdvanced	Исследование по продвинутому инженерному делу	Исследования	craft	0	0	
+AgricultureResearchPaperAdvanced	Исследование по продвинутому сельскому хозяйству	Исследования	craft	0	0	
+GeologyResearchPaperModern	Исследование по современной геологии	Исследования	craft	0	0	
+DendrologyResearchPaperModern	Исследование по современной дендрологии	Исследования	craft	0	0	
+CulinaryResearchPaperModern	Исследование по современной кулинарии	Исследования	craft	0	0	
+MetallurgyResearchPaperModern	Исследование по современной металлургии	Исследования	craft	0	0	
+EngineeringResearchPaperModern	Исследование по современному инженерному делу	Исследования	craft	0	0	
+AgricultureResearchPaperModern	Исследование по современному сельскому хозяйству	Исследования	craft	0	0	
+GatheringResearchPaperAdvanced	Продвинутое исследование по собирательству	Исследования	craft	0	0	
+BakingSkillBook	Книга по Выпечке	Книги навыков	craft	0	0	
+SmeltingSkillBook	Книга по Выплавке	Книги навыков	craft	0	0	
+PotterySkillBook	Книга по Гончарному делу	Книги навыков	craft	0	0	
+OilDrillingSkillBook	Книга по Добыче нефти	Книги навыков	craft	0	0	
+MasonrySkillBook	Книга по Каменной кладке	Книги навыков	craft	0	0	
+BlacksmithSkillBook	Книга по Ковке	Книги навыков	craft	0	0	
+CompositesSkillBook	Книга по Композитам	Книги навыков	craft	0	0	
+ShipwrightSkillBook	Книга по Кораблестроению	Книги навыков	craft	0	0	
+CookingSkillBook	Книга по Кулинарии	Книги навыков	craft	0	0	
+PaintingSkillBook	Книга по Малярному делу	Книги навыков	craft	0	0	
+MillingSkillBook	Книга по Мельничному делу	Книги навыков	craft	0	0	
+MechanicsSkillBook	Книга по Механике	Книги навыков	craft	0	0	
+GlassworkingSkillBook	Книга по Обработке стекла	Книги навыков	craft	0	0	
+BasicEngineeringSkillBook	Книга по Основам инженерного дела	Книги навыков	craft	0	0	
+CuttingEdgeCookingSkillBook	Книга по Передовой кулинарии	Книги навыков	craft	0	0	
+RecyclingSkillBook	Книга по переработке отходов	Книги навыков	craft	0	0	
+CarpentrySkillBook	Книга по Плотницкому делу	Книги навыков	craft	0	0	
+TailoringSkillBook	Книга по Портняжному делу	Книги навыков	craft	0	0	
+AdvancedBakingSkillBook	Книга по Продвинутой выпечке	Книги навыков	craft	0	0	
+AdvancedSmeltingSkillBook	Книга по Продвинутой выплавке	Книги навыков	craft	0	0	
+AdvancedMasonrySkillBook	Книга по Продвинутой каменной кладке	Книги навыков	craft	0	0	
+AdvancedCookingSkillBook	Книга по Продвинутой кулинарии	Книги навыков	craft	0	0	
+PaperMillingSkillBook	Книга по Производству бумаги	Книги навыков	craft	0	0	
+IndustrySkillBook	Книга по Промышленности	Книги навыков	craft	0	0	
+ButcherySkillBook	Книга по Разделке животных	Книги навыков	craft	0	0	
+FertilizersSkillBook	Книга по Удобрениям	Книги навыков	craft	0	0	
+FarmingSkillBook	Книга по Фермерству	Книги навыков	craft	0	0	
+ElectronicsSkillBook	Книга по Электронике	Книги навыков	craft	0	0	
+DriedMeat	Вяленое мясо	Консервация	craft	0	0	
+SweetDeerJerky	Сладкая вяленая оленина	Консервация	craft	0	0	
+DriedFish	Сушеная рыба	Консервация	craft	0	0	
+PineappleFriendRice	Ананас и его друг рис	Кулинария	craft	0	0	
+BanhXeo	Блинчики Бан Хео	Кулинария	craft	0	0	
+BearSUPREME	Блюдо «Матёрый медведь»	Кулинария	craft	0	0	
+BoiledSausage	Варёная сосиска	Кулинария	craft	0	0	
+CrimsonSalad	Винегрет	Кулинария	craft	0	0	
+FriedHareHaunches	Жаренное филе зайца	Кулинария	craft	0	0	
+LoadedTaroFries	Заправленный Таро фри	Кулинария	craft	0	0	
+SpikyRoll	Колючий ролл	Кулинария	craft	0	0	
+CornFritters	Кукурузные оладьи	Кулинария	craft	0	0	
+Mochi	Моти	Кулинария	craft	0	0	
+SearedMeat	Обжаренное мясо	Кулинария	craft	0	0	
+VegetableMedley	Овощная смесь	Кулинария	craft	0	0	
+VegetableSoup	Овощной суп	Кулинария	craft	0	0	
+AutumnStew	Осеннее рагу	Кулинария	craft	0	0	
+PhadThai	Пад-тай	Кулинария	craft	0	0	
+PokeBowl	Поке Боул	Кулинария	craft	0	0	
+ClamChowder	Похлебка из моллюсков	Кулинария	craft	0	0	
+BasicSalad	Простой салат	Кулинария	craft	0	0	
+Pupusas	Пупусас	Кулинария	craft	0	0	
+SmoothGutNoodleRoll	Ролл из гладкой кишки с лапшой	Кулинария	craft	0	0	
+KelpyCrabRoll	Ролл Краб в ламинарии	Кулинария	craft	0	0	
+SeededCamasRoll	Ролл с семенами Камассии	Кулинария	craft	0	0	
+FishNChips	Рыбные чипсы	Кулинария	craft	0	0	
+MillionairesSalad	Салат Миллионера	Кулинария	craft	0	0	
+SweetSalad	Сладкий салат	Кулинария	craft	0	0	
+WildMix	Смесь диких растений	Кулинария	craft	0	0	
+SharkFilletSoup	Суп из филе акулы	Кулинария	craft	0	0	
+ElkTaco	Тако с олениной	Кулинария	craft	0	0	
+TaroFries	Таро Фри	Кулинария	craft	0	0	
+Tortilla	Тортилья	Кулинария	craft	0	0	
+SimmeredMeat	Тушёное мясо	Кулинария	craft	0	0	
+BisonChowFun	Фан-чау из бизона	Кулинария	craft	0	0	
+FruitSalad	Фруктовый салат	Кулинария	craft	0	0	
+Hosomaki	Хосомаки	Кулинария	craft	0	0	
+CrispyBacon	Хрустящий бекон	Кулинария	craft	0	0	
+AgoutiEnchiladas	Энчиладас с агути	Кулинария	craft	0	0	
+WoodenFrameLandscape	Альбомная деревянная рамка	Культура	craft	0	0	
+IronFrameLandscape	Альбомная железная рамка	Культура	craft	0	0	
+GoldFrameLandscape	Альбомная золотая рамка	Культура	craft	0	0	
+OrnateGoldFrameLandscape	Альбомная золотая рамка	Культура	craft	0	0	
+CopperFrameLandscape	Альбомная медная рамка	Культура	craft	0	0	
+WoodenFrameTall	Вытянутая деревянная рамка	Культура	craft	0	0	
+IronFrameTall	Вытянутая железная рамка	Культура	craft	0	0	
+GoldFrameTall	Вытянутая золотая рамка	Культура	craft	0	0	
+CopperFrameTall	Вытянутая медная рамка	Культура	craft	0	0	
+TownBell	Городской колокол	Культура	craft	0	0	
+OrnateWoodenFrameTall	Изящная деревянная высокая рамка	Культура	craft	0	0	
+OrnateWoodenFrameSquare	Изящная деревянная квадртная рамка	Культура	craft	0	0	
+OrnateWoodenFrameLandscape	Изящная деревянная панорамная рамка	Культура	craft	0	0	
+OrnateWoodenFramePortrait	Изящная деревянная портретная рамка	Культура	craft	0	0	
+OrnateWoodenFrameWide	Изящная деревянная широкая рамка	Культура	craft	0	0	
+OrnateIronFrameTall	Изящная железная высокая рамка	Культура	craft	0	0	
+OrnateIronFrameSquare	Изящная железная квадратная рамка	Культура	craft	0	0	
+OrnateIronFrameLandscape	Изящная железная панорамная рамка	Культура	craft	0	0	
+OrnateIronFramePortrait	Изящная железная портретная рамка	Культура	craft	0	0	
+OrnateIronFrameWide	Изящная железная широкая рамка	Культура	craft	0	0	
+OrnateGoldFrameTall	Изящная золотая вертикальная рамка	Культура	craft	0	0	
+OrnateGoldFrameSquare	Изящная золотая квадратная рамка	Культура	craft	0	0	
+OrnateGoldFramePortrait	Изящная золотая портретная рамка	Культура	craft	0	0	
+OrnateGoldFrameWide	Изящная золотая широкая рамка	Культура	craft	0	0	
+WoodenFrameSquare	Квадратная деревянная рамка	Культура	craft	0	0	
+IronFrameSquare	Квадратная железная рамка	Культура	craft	0	0	
+GoldFrameSquare	Квадратная золотая рамка	Культура	craft	0	0	
+CopperFrameSquare	Квадратная медная рамка	Культура	craft	0	0	
+WoodenFramePortrait	Книжная деревянная рамка	Культура	craft	0	0	
+IronFramePortrait	Книжная железная рамка	Культура	craft	0	0	
+GoldFramePortrait	Книжная золотая рамка	Культура	craft	0	0	
+CopperFramePortrait	Книжная медная рамка	Культура	craft	0	0	
+LighthouseLamp	Светильник маяка	Культура	craft	0	0	
+WoodenFrameWide	Широкая деревянная рамка	Культура	craft	0	0	
+IronFrameWide	Широкая железная рамка	Культура	craft	0	0	
+GoldFrameWide	Широкая золотая рамка	Культура	craft	0	0	
+CopperFrameWide	Широкая медная рамка	Культура	craft	0	0	
+WoodenKitchenLamp	Деревянная кухонная лампа	Кухня	craft	0	0	
+SaltBasket	Корзина с солью	Кухня	craft	0	0	
+Kitchen	Кухня	Кухня	craft	0	0	
+Icebox	Ледник	Кухня	craft	0	0	
+Mill	Мельница	Кухня	craft	0	0	
+BakeryOven	Печь для выпечки	Кухня	craft	0	0	
+Stove	Плита	Кухня	craft	0	0	
+ButcheryTable	Разделочный стол	Кухня	craft	0	0	
+SteelKitchenLamp	Стальная кухонная лампа	Кухня	craft	0	0	
+Refrigerator	Холодильник	Кухня	craft	0	0	
+CastIronStove	Чугунная плита	Кухня	craft	0	0	
+IronBar	Железный брусок	Металлы	craft	0	0	
+GoldBar	Золотой брусок	Металлы	craft	0	0	
+CopperBar	Медный брусок	Металлы	craft	0	0	
+SteelBar	Стальной брусок	Металлы	craft	0	0	
+Laboratory	Лаборатория	Наука	craft	0	0	
+ResearchTable	Стол для исследований	Наука	craft	0	0	
+CharredAgave	Агава на углях	Обжарка	craft	0	0	
+CharredPineapple	Ананас на углях	Обжарка	craft	0	0	
+CharredBeans	Бобы на углях	Обжарка	craft	0	0	
+BoiledGrains	Варёные зерна	Обжарка	craft	0	0	
+CharredMushrooms	Грибы на углях	Обжарка	craft	0	0	
+CharredFish	Жареная на костре рыба	Обжарка	craft	0	0	
+CharredMeat	Жареное на костре мясо	Обжарка	craft	0	0	
+CharredFireweedShoots	Иван-чай на углях	Обжарка	craft	0	0	
+CharredCorn	Кукуруза на углях	Обжарка	craft	0	0	
+CharredCamasBulb	Обжаренная луковица камассии	Обжарка	craft	0	0	
+CharredPapaya	Папайя на углях	Обжарка	craft	0	0	
+CharredCactusFruit	Плод сагуаро на углях	Обжарка	craft	0	0	
+CharredTomato	Помидор на углях	Обжарка	craft	0	0	
+CharredSausage	Сарделька на углях	Обжарка	craft	0	0	
+CharredBeet	Свёкла на углях	Обжарка	craft	0	0	
+CharredHeartOfPalm	Сердцевина пальмы на углях	Обжарка	craft	0	0	
+CharredTaro	Таро на углях	Обжарка	craft	0	0	
+WiltedFiddleheads	Увядшие побеги папоротника	Обжарка	craft	0	0	
+Desalinator	Обессоливатель	Обработка	craft	0	0	
+WasteFilter	Сточный фильтр	Обработка	craft	0	0	
+WaterFilter	Фильтр для воды	Обработка	craft	0	0	
+StopSign	Знак Стоп	Общество	craft	0	0	
+DistributionStation	Станция распределения	Общество	craft	0	0	
+ConstructionPost	Строительный знак	Общество	craft	0	0	
+Bandana	Бандана	Одежда	craft	0	0	
+SmithBandana	Бандана Кузнеца	Одежда	craft	0	0	
+RunningShoes	Беговые кеды	Одежда	craft	0	0	
+BigBackpack	Большой рюкзак	Одежда	craft	0	0	
+ExplorerBoots	Ботинки Исследователя	Одежда	craft	0	0	
+SmithBoots	Ботинки Кузнеца	Одежда	craft	0	0	
+ChefShoes	Ботинки Повара	Одежда	craft	0	0	
+TailorShoes	Ботинки Портного	Одежда	craft	0	0	
+BuilderBoots	Ботинки Строителя	Одежда	craft	0	0	
+FarmerBoots	Ботинки Фермера	Одежда	craft	0	0	
+Trousers	Брюки	Одежда	craft	0	0	
+CamoShirt	Камуфляжная рубашка	Одежда	craft	0	0	
+CamoPants	Камуфляжные штаны	Одежда	craft	0	0	
+BuilderHelmet	Каска Строителя	Одежда	craft	0	0	
+LowTopShoes	Кеды	Одежда	craft	0	0	
+ExplorerShirt	Китель Исследователя	Одежда	craft	0	0	
+ChefShirt	Китель Повара	Одежда	craft	0	0	
+ChefHat	Колпак Повара	Одежда	craft	0	0	
+ShipwrightOveralls	Комбинезон кораблестроителя	Одежда	craft	0	0	
+BuilderOveralls	Комбинезон Строителя	Одежда	craft	0	0	
+FarmerOveralls	Комбинезон Фермера	Одежда	craft	0	0	
+Capris	Короткие брюки	Одежда	craft	0	0	
+LightBackpack	Лёгкий рюкзак	Одежда	craft	0	0	
+OilHeadLamp	Масляная фара	Одежда	craft	0	0	
+Bearpack	Медвежий рюкзак	Одежда	craft	0	0	
+DerpyHat	Неуклюжая шляпа	Одежда	craft	0	0	
+ExplorerGloves	Перчатки Исследователя	Одежда	craft	0	0	
+SmithGloves	Перчатки Кузнеца	Одежда	craft	0	0	
+BuilderGloves	Перчатки Строителя	Одежда	craft	0	0	
+FarmerGloves	Перчатки Фермера	Одежда	craft	0	0	
+ExplorerHat	Пробковый шлем	Одежда	craft	0	0	
+BasicBackpack	Простой рюкзак	Одежда	craft	0	0	
+WorkBoots	Рабочие ботинки	Одежда	craft	0	0	
+WorkBackpack	Рабочий рюкзак	Одежда	craft	0	0	
+SquareBelt	Ремень с квадратной пряжкой	Одежда	craft	0	0	
+SmithShirt	Рубашка кузнеца	Одежда	craft	0	0	
+TailorShirt	Рубашка Портного	Одежда	craft	0	0	
+BananaShirt	Рубашка с бананами	Одежда	craft	0	0	
+GigotSleeveShirt	Рубашка с пышными рукавами	Одежда	craft	0	0	
+BuilderShirt	Рубашка Строителя	Одежда	craft	0	0	
+FarmerShirt	Рубашка Фермера	Одежда	craft	0	0	
+GardenBoots	Садовые сапоги	Одежда	craft	0	0	
+Sandals	Сандалии	Одежда	craft	0	0	
+ShipwrightSandals	Сандалии кораблестроителя	Одежда	craft	0	0	
+TallBoots	Сапоги	Одежда	craft	0	0	
+ShipwrightShirt	Тельняшка	Одежда	craft	0	0	
+ClothCape	Тканевая накидка	Одежда	craft	0	0	
+ClothBelt	Тканый пояс	Одежда	craft	0	0	
+SmithApron	Фартук Кузнеца	Одежда	craft	0	0	
+ShipwrightHat	Фуражка кораблестроителя	Одежда	craft	0	0	
+Henley	Хенли	Одежда	craft	0	0	
+CarbideHelmetLamp	Шлем с карбидной лампой	Одежда	craft	0	0	
+FarmerHat	Шляпа Фермера	Одежда	craft	0	0	
+TailorBowlerHat	Шляпа-котелок Портного	Одежда	craft	0	0	
+Shorts	Шорты	Одежда	craft	0	0	
+ExplorerPants	Штаны Исследователя	Одежда	craft	0	0	
+SmithPants	Штаны Кузнеца	Одежда	craft	0	0	
+ChefPants	Штаны Повара	Одежда	craft	0	0	
+TailorPants	Штаны Портного	Одежда	craft	0	0	
+WoodenTableLamp	Деревянная настольная лампа	Освещение	craft	0	0	
+WoodenWallTorchStand	Деревянное крепление факела на стену	Освещение	craft	0	0	
+WoodenCeilingLight	Деревянный потолочный светильник	Освещение	craft	0	0	
+WoodenFloorLamp	Деревянный торшер	Освещение	craft	0	0	
+Chandelier	Люстра	Освещение	craft	0	0	
+CeilingCandle	Люстра со свечами	Освещение	craft	0	0	
+TallowWallLamp	Настенная сальная лампа	Освещение	craft	0	0	
+WallCandle	Настенная свеча	Освещение	craft	0	0	
+HangingElectricWallLamp	Подвесная электрическая настенная лампа	Освещение	craft	0	0	
+CandleStand	Подсвечник	Освещение	craft	0	0	
+CarvedPumpkin	Резная тыква	Освещение	craft	0	0	
+TallowLamp	Сальная лампа	Освещение	craft	0	0	
+TallowCandle	Сальная свеча	Освещение	craft	0	0	
+SteelTableLamp	Стальная настольная лампа	Освещение	craft	0	0	
+SteelHangingLamp	Стальная подвесная лампа	Освещение	craft	0	0	
+SteelAbstractFixture	Стальной абстрактный светильник	Освещение	craft	0	0	
+SteelSquareFixture	Стальной квадратный светильник	Освещение	craft	0	0	
+SteelHangingFixture	Стальной подвесной светильник	Освещение	craft	0	0	
+SteelCeilingLight	Стальной потолочный светильник	Освещение	craft	0	0	
+SteelFloorLamp	Стальной торшер	Освещение	craft	0	0	
+TorchStand	Стойка для факела	Освещение	craft	0	0	
+ElectricWallLamp	Электрическая настенная лампа	Освещение	craft	0	0	
+SoilDecontaminant	Нейтрализатор загрязнения почвы	Очистка	craft	0	0	
+HeavyMineralDecontaminant	Нейтрализатор тяжелых металлов	Очистка	craft	0	0	
+ChemicalDecontaminant	Химический нейтрализатор	Очистка	craft	0	0	
+Slag	Шлак	Побочные продукты	craft	0	0	
+SavedTheWorldAchievementTrophy	Трофей «Спас мир»	Разное	craft	0	0	
+TrophyLogger	Трофей лесоруба	Разное	craft	0	0	
+TrophyBaker	Трофей пекаря	Разное	craft	0	0	
+TrophyFarmer	Трофей фермера	Разное	craft	0	0	
+TrophyArtist	Трофей художника	Разное	craft	0	0	
+TrophyMiner	Трофей шахтёра	Разное	craft	0	0	
+DaisySeed	Семена ромашки	Семена	craft	0	0	
+AgaveSeed	Семечко агавы	Семена	craft	0	0	
+PineappleSeed	Семечко ананаса	Семена	craft	0	0	
+FireweedSeed	Семечко иван-чая	Семена	craft	0	0	
+CornSeed	Семечко кукурузы	Семена	craft	0	0	
+CreosoteBushSeed	Семечко ларреи	Семена	craft	0	0	
+FlaxSeed	Семечко льна	Семена	craft	0	0	
+PricklyPearSeed	Семечко опунции	Семена	craft	0	0	
+OrchidSeed	Семечко орхидеи	Семена	craft	0	0	
+PapayaSeed	Семечко папайи	Семена	craft	0	0	
+SunflowerSeed	Семечко подсолнечника	Семена	craft	0	0	
+TomatoSeed	Семечко помидора	Семена	craft	0	0	
+WheatSeed	Семечко пшеницы	Семена	craft	0	0	
+RoseSeed	Семечко розы	Семена	craft	0	0	
+BeetSeed	Семечко свёклы	Семена	craft	0	0	
+TaroSeed	Семечко таро	Семена	craft	0	0	
+TrilliumSeed	Семечко триллиума	Семена	craft	0	0	
+PumpkinSeed	Семечко тыквы	Семена	craft	0	0	
+TulipSeed	Семечко тюльпана	Семена	craft	0	0	
+CottonSeed	Семечко хлопка	Семена	craft	0	0	
+HuckleberrySeed	Семечко черники	Семена	craft	0	0	
+FernSpore	Спора папоротника	Семена	craft	0	0	
+BoleteMushroomSpores	Споры белого гриба	Семена	craft	0	0	
+CookeinaMushroomSpores	Споры кукейны	Семена	craft	0	0	
+AmanitaMushroomSpores	Споры мухоморов	Семена	craft	0	0	
+CriminiMushroomSpores	Споры шампиньонов	Семена	craft	0	0	
+CoffeeTable	Кофейный столик	Сиденья	craft	0	0	
+CompositeOakBench	Лавка из дубовых композитов	Сиденья	craft	0	0	
+CompositeSpruceBench	Лавка из елового композита	Сиденья	craft	0	0	
+CompositeCedarBench	Лавка из кедрового композита	Сиденья	craft	0	0	
+CompositeSaguaroBench	Лавка из композита карнегии	Сиденья	craft	0	0	
+CompositeFirBench	Лавка из композита пихты	Сиденья	craft	0	0	
+CompositeCeibaBench	Лавка из композита сейбы	Сиденья	craft	0	0	
+CompositeRedwoodBench	Лавка из композита секвойи	Сиденья	craft	0	0	
+CompositeSoftwoodBench	Лавка из композита хвойных пород	Сиденья	craft	0	0	
+CompositeJoshuaBench	Лавка из композита юкки коротколистной	Сиденья	craft	0	0	
+CompositeBirchBench	Лавка из композитных берёзовых пиломатериалов	Сиденья	craft	0	0	
+CompositeLumberBench	Лавка из композитов	Сиденья	craft	0	0	
+CompositeHardwoodBench	Лавка из композитов лиственных пород	Сиденья	craft	0	0	
+HewnBench	Лавка из обтёсанной древесины	Сиденья	craft	0	0	
+HewnHardwoodBench	Лавка из обтёсанных лиственных пород	Сиденья	craft	0	0	
+HewnSoftwoodBench	Лавка из обтёсанных хвойных пород	Сиденья	craft	0	0	
+CompositePalmBench	Лавка из пальмовых композитов	Сиденья	craft	0	0	
+LumberBench	Лавка из пиломатериалов	Сиденья	craft	0	0	
+HardwoodLumberBench	Лавка из пиломатериалов лиственных пород	Сиденья	craft	0	0	
+SoftwoodLumberBench	Лавка из пиломатериалов хвойных пород	Сиденья	craft	0	0	
+AshlarBasaltBench	Лавка из резного базальта	Сиденья	craft	0	0	
+AshlarGneissBench	Лавка из резного гнейса	Сиденья	craft	0	0	
+AshlarGraniteBench	Лавка из резного гранита	Сиденья	craft	0	0	
+AshlarLimestoneBench	Лавка из резного известняка	Сиденья	craft	0	0	
+AshlarStoneBench	Лавка из резного камня	Сиденья	craft	0	0	
+AshlarSandstoneBench	Лавка из резного песчаника	Сиденья	craft	0	0	
+AshlarShaleBench	Лавка из резного сланца	Сиденья	craft	0	0	
+MortaredGraniteBench	Лавка из строительного гранита	Сиденья	craft	0	0	
+MortaredLimestoneBench	Лавка из строительного известняка	Сиденья	craft	0	0	
+MortaredStoneBench	Лавка из строительного камня	Сиденья	craft	0	0	
+MortaredSandstoneBench	Лавка из строительного песчаника	Сиденья	craft	0	0	
+HardwoodLumberHallwayTable	Стол для прихожей из пиломатериалов лиственных пород	Сиденья	craft	0	0	
+SoftwoodLumberHallwayTable	Стол для прихожей из хвойной древесины	Сиденья	craft	0	0	
+LumberHallwayTable	Стол из дерева для прихожей	Сиденья	craft	0	0	
+CompositeOakTable	Стол из дубовых композитов	Сиденья	craft	0	0	
+CompositeSpruceTable	Стол из елового композита	Сиденья	craft	0	0	
+CompositeCedarTable	Стол из кедрового композита	Сиденья	craft	0	0	
+CompositeSaguaroTable	Стол из композита карнегии	Сиденья	craft	0	0	
+CompositeFirTable	Стол из композита пихты	Сиденья	craft	0	0	
+CompositeCeibaTable	Стол из композита сейбы	Сиденья	craft	0	0	
+CompositeRedwoodTable	Стол из композита секвойи	Сиденья	craft	0	0	
+CompositeSoftwoodTable	Стол из композита хвойных пород	Сиденья	craft	0	0	
+CompositeJoshuaTable	Стол из композита юкки коротколистной	Сиденья	craft	0	0	
+CompositeBirchTable	Стол из композитных берёзовых пиломатериалов	Сиденья	craft	0	0	
+CompositeLumberTable	Стол из композитов	Сиденья	craft	0	0	
+CompositeHardwoodTable	Стол из композитов лиственных пород	Сиденья	craft	0	0	
+HewnTable	Стол из обтёсанного дерева	Сиденья	craft	0	0	
+HewnHardwoodTable	Стол из обтёсанных лиственных пород	Сиденья	craft	0	0	
+HewnSoftwoodTable	Стол из обтёсанных хвойных пород	Сиденья	craft	0	0	
+CompositePalmTable	Стол из пальмовых композитов	Сиденья	craft	0	0	
+LumberTable	Стол из пиломатериалов	Сиденья	craft	0	0	
+HardwoodLumberTable	Стол из пиломатериалов лиственных пород	Сиденья	craft	0	0	
+SoftwoodLumberTable	Стол из пиломатериалов хвойных пород	Сиденья	craft	0	0	
+StumpTable	Стол из пня	Сиденья	craft	0	0	
+AshlarBasaltTable	Стол из резного базальта	Сиденья	craft	0	0	
+AshlarGneissTable	Стол из резного гнейса	Сиденья	craft	0	0	
+AshlarGraniteTable	Стол из резного гранита	Сиденья	craft	0	0	
+AshlarLimestoneTable	Стол из резного известняка	Сиденья	craft	0	0	
+AshlarStoneTable	Стол из резного камня	Сиденья	craft	0	0	
+AshlarSandstoneTable	Стол из резного песчаника	Сиденья	craft	0	0	
+AshlarShaleTable	Стол из резного сланца	Сиденья	craft	0	0	
+MortaredGraniteTable	Стол из строительного гранита	Сиденья	craft	0	0	
+MortaredLimestoneTable	Стол из строительного известняка	Сиденья	craft	0	0	
+MortaredStoneTable	Стол из строительного камня	Сиденья	craft	0	0	
+MortaredSandstoneTable	Стол из строительного песчаника	Сиденья	craft	0	0	
+ZatakuTable	Столик Затаку	Сиденья	craft	0	0	
+CompositeOakChair	Стул из дубовых композитов	Сиденья	craft	0	0	
+CompositeSpruceChair	Стул из елового композита	Сиденья	craft	0	0	
+CompositeCedarChair	Стул из кедрового композита	Сиденья	craft	0	0	
+CompositeSaguaroChair	Стул из композита карнегии	Сиденья	craft	0	0	
+CompositeFirChair	Стул из композита пихты	Сиденья	craft	0	0	
+CompositeCeibaChair	Стул из композита сейбы	Сиденья	craft	0	0	
+CompositeRedwoodChair	Стул из композита секвойи	Сиденья	craft	0	0	
+CompositeSoftwoodChair	Стул из композита хвойных пород	Сиденья	craft	0	0	
+CompositeJoshuaChair	Стул из композита юкки коротколистной	Сиденья	craft	0	0	
+CompositeBirchChair	Стул из композитных берёзовых пиломатериалов	Сиденья	craft	0	0	
+CompositeLumberChair	Стул из композитов	Сиденья	craft	0	0	
+CompositeHardwoodChair	Стул из композитов лиственных пород	Сиденья	craft	0	0	
+HewnChair	Стул из обтёсанного дерева	Сиденья	craft	0	0	
+HewnHardwoodChair	Стул из обтёсанных лиственных пород	Сиденья	craft	0	0	
+HewnSoftwoodChair	Стул из обтёсанных хвойных пород	Сиденья	craft	0	0	
+CompositePalmChair	Стул из пальмовых композитов	Сиденья	craft	0	0	
+LumberChair	Стул из пиломатериалов	Сиденья	craft	0	0	
+HardwoodLumberChair	Стул из пиломатериалов лиственных пород	Сиденья	craft	0	0	
+SoftwoodLumberChair	Стул из пиломатериалов хвойных пород	Сиденья	craft	0	0	
+StumpChair	Стул из пня	Сиденья	craft	0	0	
+AshlarBasaltChair	Стул из резного базальта	Сиденья	craft	0	0	
+AshlarGneissChair	Стул из резного гнейса	Сиденья	craft	0	0	
+AshlarGraniteChair	Стул из резного гранита	Сиденья	craft	0	0	
+AshlarLimestoneChair	Стул из резного известняка	Сиденья	craft	0	0	
+AshlarStoneChair	Стул из резного камня	Сиденья	craft	0	0	
+AshlarSandstoneChair	Стул из резного песчаника	Сиденья	craft	0	0	
+AshlarShaleChair	Стул из резного сланца	Сиденья	craft	0	0	
+MortaredGraniteChair	Стул из строительного гранита	Сиденья	craft	0	0	
+MortaredLimestoneChair	Стул из строительного известняка	Сиденья	craft	0	0	
+MortaredStoneChair	Стул из строительного камня	Сиденья	craft	0	0	
+MortaredSandstoneChair	Стул из строительного песчаника	Сиденья	craft	0	0	
+CourtChair	Судебный стул	Сиденья	craft	0	0	
+AdornedAshlarBasaltBench	Украшенная лавка из резного базальта	Сиденья	craft	0	0	
+AdornedAshlarGneissBench	Украшенная лавка из резного гнейса	Сиденья	craft	0	0	
+AdornedAshlarGraniteBench	Украшенная лавка из резного гранита	Сиденья	craft	0	0	
+AdornedAshlarLimestoneBench	Украшенная лавка из резного известняка	Сиденья	craft	0	0	
+AdornedAshlarStoneBench	Украшенная лавка из резного камня	Сиденья	craft	0	0	
+AdornedAshlarSandstoneBench	Украшенная лавка из резного песчаника	Сиденья	craft	0	0	
+AdornedAshlarShaleBench	Украшенная лавка из резного сланца	Сиденья	craft	0	0	
+AdornedAshlarBasaltTable	Украшенный стол из резного базальта	Сиденья	craft	0	0	
+AdornedAshlarGneissTable	Украшенный стол из резного гнейса	Сиденья	craft	0	0	
+AdornedAshlarGraniteTable	Украшенный стол из резного гранита	Сиденья	craft	0	0	
+AdornedAshlarLimestoneTable	Украшенный стол из резного известняка	Сиденья	craft	0	0	
+AdornedAshlarStoneTable	Украшенный стол из резного камня	Сиденья	craft	0	0	
+AdornedAshlarSandstoneTable	Украшенный стол из резного песчаника	Сиденья	craft	0	0	
+AdornedAshlarShaleTable	Украшенный стол из резного сланца	Сиденья	craft	0	0	
+AdornedAshlarBasaltChair	Украшенный стул из резного базальта	Сиденья	craft	0	0	
+AdornedAshlarGneissChair	Украшенный стул из резного гнейса	Сиденья	craft	0	0	
+AdornedAshlarGraniteChair	Украшенный стул из резного гранита	Сиденья	craft	0	0	
+AdornedAshlarLimestoneChair	Украшенный стул из резного известняка	Сиденья	craft	0	0	
+AdornedAshlarStoneChair	Украшенный стул из резного камня	Сиденья	craft	0	0	
+AdornedAshlarSandstoneChair	Украшенный стул из резного песчаника	Сиденья	craft	0	0	
+AdornedAshlarShaleChair	Украшенный стул из резного сланца	Сиденья	craft	0	0	
+CastIronBench	Чугунная лавка	Сиденья	craft	0	0	
+CastIronTable	Чугунный стол	Сиденья	craft	0	0	
+CastIronChair	Чугунный стул	Сиденья	craft	0	0	
+BiowasteSorter	Сортировщик биологических отходов	Сортировка	craft	0	0	
+MetalScrapSorter	Сортировщик металлического лома	Сортировка	craft	0	0	
+ResidualWasteSorter	Сортировщик остаточных отходов	Сортировка	craft	0	0	
+IndustrialWasteSorter	Сортировщик промышленных отходов	Сортировка	craft	0	0	
+GarbageSorter	Сортировщик смешанного мусора	Сортировка	craft	0	0	
+ConstructionScrapSorter	Сортировщик строительного Мусора	Сортировка	craft	0	0	
+WoodenFabricBed	Деревянная кровать с матрасом	Спальня	craft	0	0	
+WoodenStrawBed	Деревянная кровать с соломой	Спальня	craft	0	0	
+LumberDresser	Комод из пиломатериалов	Спальня	craft	0	0	
+HardwoodLumberDresser	Комод из пиломатериалов лиственных пород	Спальня	craft	0	0	
+SoftwoodLumberDresser	Комод из пиломатериалов хвойных пород	Спальня	craft	0	0	
+HewnDresser	Комод из тёсаного бревна	Спальня	craft	0	0	
+StumpBed	Кровать из пня	Спальня	craft	0	0	
+NylonFutonBed	Кровать с нейлоновым футоном	Спальня	craft	0	0	
+HewnNightstand	Тумбочка из тесаного дерева	Спальня	craft	0	0	
+CastIronRoyalBed	Чугунная Королевская Кровать	Спальня	craft	0	0	
+CastIronBed	Чугунная кровать	Спальня	craft	0	0	
+FishTrap	Верша	Специальности	craft	0	0	
+WoodenElevator	Деревянный лифт	Специальности	craft	0	0	
+WoodenMooragePost	Деревянный Причальный столб	Специальности	craft	0	0	
+Dynamite	Динамит	Специальности	craft	0	0	
+TripodCamera	Камера на штативе	Специальности	craft	0	0	
+ComputerLab	Компьютерная лаборатория	Специальности	craft	0	0	
+Laser	Лазер	Специальности	craft	0	0	
+CrabPot	Ловушка для крабов	Специальности	craft	0	0	
+MechanicalWaterPump	Механический водяной насос	Специальности	craft	0	0	
+Easel	Мольберт	Специальности	craft	0	0	
+TransmissionPole	Опора линии электропередач	Специальности	craft	0	0	
+PlasticBuoy	Пластиковый буй	Специальности	craft	0	0	
+IndustrialElevator	Промышленный лифт	Специальности	craft	0	0	
+ElevatorCallPost	Пульт управления лифтом	Специальности	craft	0	0	
+SteelBuoy	Стальной буй	Специальности	craft	0	0	
+SteelMooragePost	Стальной Причальный столб	Специальности	craft	0	0	
+MiningCharge	Шахтерский заряд	Специальности	craft	0	0	
+ElectricWaterPump	Электрический водяной насос	Специальности	craft	0	0	
+AutomaticLoom	Автоматический ткацкий станок	Станки	craft	0	0	
+Arrastra	Аррастра	Станки	craft	0	0	
+CementKiln	Барабанная печь	Станки	craft	0	0	
+RockerBox	Вашгерд	Станки	craft	0	0	
+MasonryTable	Верстак каменщика	Станки	craft	0	0	
+WainwrightTable	Верстак колесника	Станки	craft	0	0	
+ScreeningMachine	Вибрационный сортировщик	Станки	craft	0	0	
+ScrewPress	Винтовой пресс	Станки	craft	0	0	
+PowerHammer	Гидравлический молот	Станки	craft	0	0	
+PotteryTable	Гончарный круг	Станки	craft	0	0	
+BlastFurnace	Доменная печь	Станки	craft	0	0	
+Campfire	Костёр	Станки	craft	0	0	
+BlacksmithTable	Кузнечный стол	Станки	craft	0	0	
+Sawmill	Лесопилка	Станки	craft	0	0	
+SmallPaperMachine	Маленькая бумагоделательная машина	Станки	craft	0	0	
+SmallShipyard	Маленькая верфь	Станки	craft	0	0	
+Incinerator	Мусоросжигатель	Станки	craft	0	0	
+Anvil	Наковальня	Станки	craft	0	0	
+OilRefinery	Нефтеперерабатывающий завод	Станки	craft	0	0	
+PumpJack	Нефтяная вышка	Станки	craft	0	0	
+Campsite	Палатка	Станки	craft	0	0	
+Recycler	Переработчик	Станки	craft	0	0	
+Kiln	Печь для обжига	Станки	craft	0	0	
+CarpentryTable	Плотницкий верстак	Станки	craft	0	0	
+AdvancedMasonryTable	Продвинутый верстак каменщика	Станки	craft	0	0	
+AdvancedCarpentryTable	Продвинутый верстак плотника	Станки	craft	0	0	
+AdvancedTailoringTable	Продвинутый Стол Портного	Станки	craft	0	0	
+RollingMill	Прокатный стан	Станки	craft	0	0	
+IndustrialMill	Промышленная мельница	Станки	craft	0	0	
+SpinMelter	Прядильная машина	Станки	craft	0	0	
+FiberScutchingStation	Прядильный станок	Станки	craft	0	0	
+Workbench	Рабочий стол	Станки	craft	0	0	
+RoboticAssemblyLine	Роботизированная сборочная линия	Станки	craft	0	0	
+AssemblyLine	Сборочная линия	Станки	craft	0	0	
+ElectronicsAssembly	Сборщик электроники	Станки	craft	0	0	
+SensorBasedBeltSorter	Сенсорный конвейерный сортировщик	Станки	craft	0	0	
+MachinistTable	Слесарный верстак	Станки	craft	0	0	
+PaintMixer	Смеситель краски	Станки	craft	0	0	
+MediumShipyard	Средняя Верфь	Станки	craft	0	0	
+Glassworks	Стекольная мастерская	Станки	craft	0	0	
+FishRack	Стойка для рыбы	Станки	craft	0	0	
+ToolBench	Стол для инструментов	Станки	craft	0	0	
+FletchingTable	Стол Лучника	Станки	craft	0	0	
+TailoringTable	Стол портного	Станки	craft	0	0	
+Shaper	Строгальный станок	Станки	craft	0	0	
+Bloomery	Сыродутная печь	Станки	craft	0	0	
+InjectionMoldMachine	Термопластавтомат	Станки	craft	0	0	
+Loom	Ткацкий станок	Станки	craft	0	0	
+Lathe	Токарный станок	Станки	craft	0	0	
+Grindstone	Точило	Станки	craft	0	0	
+FarmersTable	Фермерский стол	Станки	craft	0	0	
+FrothFloatationCell	Флотатор	Станки	craft	0	0	
+Fishery	Шкаф рыбака	Станки	craft	0	0	
+StampMill	Штамповочная мельница	Станки	craft	0	0	
+JawCrusher	Щековая дробилка	Станки	craft	0	0	
+ElectricStampingPress	Электрический пресс	Станки	craft	0	0	
+ElectricMachinistTable	Электрический слесарный верстак	Станки	craft	0	0	
+ElectricPlaner	Электрический строгальный станок	Станки	craft	0	0	
+ElectricLathe	Электрический токарный станок	Станки	craft	0	0	
+CorrugatedSteel	Гофрированная сталь	Стройматериалы	craft	0	0	
+GardenGravel	Гравий для сада	Стройматериалы	craft	0	0	
+FarEastLumber	Дальневосточный пиломатериал	Стройматериалы	craft	0	0	
+ReinforcedConcrete	Железобетон	Стройматериалы	craft	0	0	
+Brick	Кирпич	Стройматериалы	craft	0	0	
+CompositeLumber	Композитные пиломатериалы	Стройматериалы	craft	0	0	
+CompositeBirchLumber	Композитные пиломатериалы из березы	Стройматериалы	craft	0	0	
+CompositeOakLumber	Композитные пиломатериалы из дуба	Стройматериалы	craft	0	0	
+CompositeSpruceLumber	Композитные пиломатериалы из ели	Стройматериалы	craft	0	0	
+CompositeSaguaroLumber	Композитные пиломатериалы из карнегии	Стройматериалы	craft	0	0	
+CompositeCedarLumber	Композитные пиломатериалы из кедра	Стройматериалы	craft	0	0	
+CompositePalmLumber	Композитные пиломатериалы из пальмы	Стройматериалы	craft	0	0	
+CompositeFirLumber	Композитные пиломатериалы из пихты	Стройматериалы	craft	0	0	
+CompositeCeibaLumber	Композитные пиломатериалы из сейбы	Стройматериалы	craft	0	0	
+CompositeRedwoodLumber	Композитные пиломатериалы из секвойи	Стройматериалы	craft	0	0	
+CompositeJoshuaLumber	Композитные пиломатериалы из юкки	Стройматериалы	craft	0	0	
+FlatSteel	Листовая сталь	Стройматериалы	craft	0	0	
+NylonCurtains	Нейлоновые шторы	Стройматериалы	craft	0	0	
+NylonCarpet	Нейлоновый ковер	Стройматериалы	craft	0	0	
+FramedGlass	Обрамлённое стекло	Стройматериалы	craft	0	0	
+Lumber	Пиломатериал	Стройматериалы	craft	0	0	
+HardwoodLumber	Пиломатериал из лиственных пород	Стройматериалы	craft	0	0	
+SoftwoodLumber	Пиломатериал из хвойных пород	Стройматериалы	craft	0	0	
+AshlarBasalt	Резной базальт	Стройматериалы	craft	0	0	
+AshlarGneiss	Резной гнейс	Стройматериалы	craft	0	0	
+AshlarGranite	Резной гранит	Стройматериалы	craft	0	0	
+AshlarLimestone	Резной известняк	Стройматериалы	craft	0	0	
+AshlarSandstone	Резной песчаник	Стройматериалы	craft	0	0	
+AshlarShale	Резной сланец	Стройматериалы	craft	0	0	
+ZenGarden	Сад Zen	Стройматериалы	craft	0	0	
+Adobe	Саман	Стройматериалы	craft	0	0	
+Glass	Стекло	Стройматериалы	craft	0	0	
+MortaredGranite	Строительный гранит	Стройматериалы	craft	0	0	
+MortaredLimestone	Строительный известняк	Стройматериалы	craft	0	0	
+MortaredStone	Строительный камень	Стройматериалы	craft	0	0	
+MortaredSandstone	Строительный песчаник	Стройматериалы	craft	0	0	
+HewnLog	Тёсаное бревно	Стройматериалы	craft	0	0	
+HardwoodHewnLog	Тёсаное бревно лиственных пород	Стройматериалы	craft	0	0	
+SoftwoodHewnLog	Тёсаное бревно хвойных пород	Стройматериалы	craft	0	0	
+CottonCurtains	Хлопковые шторы	Стройматериалы	craft	0	0	
+CottonCarpet	Хлопковый ковер	Стройматериалы	craft	0	0	
+WoolCarpet	Шерстяной ковер	Стройматериалы	craft	0	0	
+WoolCurtains	Шерстяные Шторы	Стройматериалы	craft	0	0	
+PrimeCut	Вырезка	Сырое мясо	craft	0	0	
+ScrapMeat	Мясные обрезки	Сырое мясо	craft	0	0	
+RawRoast	Мясо для жаркого	Сырое мясо	craft	0	0	
+PreparedMeat	Обработанное мясо	Сырое мясо	craft	0	0	
+RawFish	Сырая рыба	Сырое мясо	craft	0	0	
+RawSausage	Сырая сарделька	Сырое мясо	craft	0	0	
+RawMeat	Сырое мясо	Сырое мясо	craft	0	0	
+RawBacon	Сырой бекон	Сырое мясо	craft	0	0	
+HeatedDisplayCabinet	Витрина с подогревом	Торговля	craft	0	0	
+RefrigeratedDisplayCabinet	Холодильная витрина	Торговля	craft	0	0	
+LargeCanoe	Большое Каноэ	Транспорт	craft	0	0	
+Truck	Грузовик	Транспорт	craft	0	0	
+WoodenBarge	Деревянная баржа	Транспорт	craft	0	0	
+WoodCart	Деревянная тележка	Транспорт	craft	0	0	
+WoodenTransportShip	Деревянный Транспортный Корабль	Транспорт	craft	0	0	
+EgyptianCanoe	Египетское Каноэ	Транспорт	craft	0	0	
+Crane	Кран	Транспорт	craft	0	0	
+SmallWoodenBoat	Маленькая деревянная лодка	Транспорт	craft	0	0	
+SmallWoodCart	Маленькая деревянная телега	Транспорт	craft	0	0	
+SmallCanoe	Маленькое Каноэ	Транспорт	craft	0	0	
+SteamTruck	Паровой грузовик	Транспорт	craft	0	0	
+SteamTractor	Паровой трактор	Транспорт	craft	0	0	
+WoodShopCart	Передвижной деревянный магазин	Транспорт	craft	0	0	
+PoweredCart	Повозка с мотором	Транспорт	craft	0	0	
+SkidSteer	Погрузчик	Транспорт	craft	0	0	
+IndustrialBarge	Промышленная Баржа	Транспорт	craft	0	0	
+HandPlow	Ручной плуг	Транспорт	craft	0	0	
+NorseCanoe	Скандинавское Каноэ	Транспорт	craft	0	0	
+Scorpion	Скорпион	Транспорт	craft	0	0	
+MediumFishingTrawler	Средний рыболовный траулер	Транспорт	craft	0	0	
+Wheelbarrow	Тачка	Транспорт	craft	0	0	
+Excavator	Экскаватор	Транспорт	craft	0	0	
+IronPipe	Железная труба	Трубы	craft	0	0	
+CopperPipe	Медная труба	Трубы	craft	0	0	
+SteelPipe	Стальная труба	Трубы	craft	0	0	
+FiberFiller	Волоконный наполнитель	Удобрения	craft	0	0	
+PulpFiller	Древесный наполнитель	Удобрения	craft	0	0	
+HideAshFertilizer	Зольное удобрение из шкуры	Удобрения	craft	0	0	
+CompositeFiller	Композитный наполнитель	Удобрения	craft	0	0	
+CompostFertilizer	Компостное удобрение	Удобрения	craft	0	0	
+BloodMealFertilizer	Удобрение из кровяной муки	Удобрения	craft	0	0	
+CamasAshFertilizer	Удобрение из пепла камассии	Удобрения	craft	0	0	
+PeltFertilizer	Удобрение из шкур	Удобрения	craft	0	0	
+BerryExtractFertilizer	Удобрение из ягодного экстракта	Удобрения	craft	0	0	
+PhosphateFertilizer	Фосфорное удобрение	Удобрения	craft	0	0	
+BasicUpgrade	Базовое улучшение	Улучшения	craft	0	0	
+MiningBasicUpgrade	Базовое улучшение для горного дела	Улучшения	craft	0	0	
+LoggingBasicUpgrade	Базовое улучшение для заготовки леса	Улучшения	craft	0	0	
+MasonryBasicUpgrade	Базовое улучшение для каменной кладки	Улучшения	craft	0	0	
+ShipwrightBasicUpgrade	Базовое улучшение для кораблестроения	Улучшения	craft	0	0	
+CarpentryBasicUpgrade	Базовое улучшение для плотницкого дела	Улучшения	craft	0	0	
+TailoringUpgrade	Базовое улучшение для портняжного дела	Улучшения	craft	0	0	
+GatheringBasicUpgrade	Базовое улучшение для собирательства	Улучшения	craft	0	0	
+AdvancedUpgrade	Продвинутое улучшение	Улучшения	craft	0	0	
+MiningAdvancedUpgrade	Продвинутое улучшение для горного дела	Улучшения	craft	0	0	
+MechanicsAdvancedUpgrade	Продвинутое улучшение для механики	Улучшения	craft	0	0	
+GlassworkingAdvancedUpgrade	Продвинутое улучшение для стеклообработки	Улучшения	craft	0	0	
+ModernUpgrade	Современное улучшение	Улучшения	craft	0	0	
+MiningModernUpgrade	Современное улучшение для горного дела	Улучшения	craft	0	0	
+BakingUpgrade	Улучшение для выпечки	Улучшения	craft	0	0	
+SmeltingUpgrade	Улучшение для выплавки	Улучшения	craft	0	0	
+PotteryUpgrade	Улучшение для гончарного дела	Улучшения	craft	0	0	
+CookingUpgrade	Улучшение для готовки	Улучшения	craft	0	0	
+CampfireCookingUpgrade	Улучшение для готовки на костре	Улучшения	craft	0	0	
+OilDrillingUpgrade	Улучшение для добычи нефти	Улучшения	craft	0	0	
+CompositesUpgrade	Улучшение для изготовления композитов	Улучшения	craft	0	0	
+BlacksmithUpgrade	Улучшение для ковки	Улучшения	craft	0	0	
+PaintingUpgrade	Улучшение для малярного дела	Улучшения	craft	0	0	
+MillingUpgrade	Улучшение для мельничного дела	Улучшения	craft	0	0	
+BasicEngineeringUpgrade	Улучшение для основ инженерного дела	Улучшения	craft	0	0	
+HuntingUpgrade	Улучшение для охоты	Улучшения	craft	0	0	
+CuttingEdgeCookingUpgrade	Улучшение для передовой кулинарии	Улучшения	craft	0	0	
+AdvancedBakingUpgrade	Улучшение для продвинутой выпечки	Улучшения	craft	0	0	
+AdvancedSmeltingUpgrade	Улучшение для продвинутой выплавки	Улучшения	craft	0	0	
+AdvancedMasonryUpgrade	Улучшение для продвинутой каменной кладки	Улучшения	craft	0	0	
+AdvancedCookingUpgrade	Улучшение для продвинутой кулинарии	Улучшения	craft	0	0	
+PaperMillingUpgrade	Улучшение для производства бумаги	Улучшения	craft	0	0	
+FertilizersUpgrade	Улучшение для производства удобрений	Улучшения	craft	0	0	
+IndustryUpgrade	Улучшение для промышленности	Улучшения	craft	0	0	
+FarmingUpgrade	Улучшение для фермерского дела	Улучшения	craft	0	0	
+ElectronicsUpgrade	Улучшение для электроники	Улучшения	craft	0	0	
+ButcheryUpgrade	Улучшение разделки	Улучшения	craft	0	0	
+SettlementLargeWallBanner	Большое настенное знамя поселения	Управление	craft	0	0	
+LargeCourt	Большой Суд	Управление	craft	0	0	
+CensusBureau	Бюро переписи населения	Управление	craft	0	0	
+SettlementVerticalBanner	Вертикальное знамя поселения	Управление	craft	0	0	
+SettlementStreamer	Вымпел поселения	Управление	craft	0	0	
+TownFoundation	Закладной камень города	Управление	craft	0	0	
+CountryFoundation	Закладной камень Страны	Управление	craft	0	0	
+FederationFoundation	Закладной камень Федерации	Управление	craft	0	0	
+SettlementBanner	Знамя поселения	Управление	craft	0	0	
+BoardOfElections	Избирательная комиссия	Управление	craft	0	0	
+ImmigrationDesk	Иммиграционная служба	Управление	craft	0	0	
+ExecutiveOffice	Исполнительный офис	Управление	craft	0	0	
+Treasury	Казна	Управление	craft	0	0	
+Capitol	Капитолий	Управление	craft	0	0	
+SmallCourt	Маленький Суд	Управление	craft	0	0	
+SettlementWallFlag	Настенный флаг поселения	Управление	craft	0	0	
+SettlementTableFlag	Настольный флаг поселения	Управление	craft	0	0	
+ZoningOffice	Офис зонирования	Управление	craft	0	0	
+PrintingPress	Печатный станок	Управление	craft	0	0	
+BoundaryMarker	Пограничный знак	Управление	craft	0	0	
+Amendments	Поправки	Управление	craft	0	0	
+EmbassyDesk	Посольство	Управление	craft	0	0	
+GovernmentOffice	Правительственный офис	Управление	craft	0	0	
+SettlementStraightStreamer	Прямой вымпел поселения	Управление	craft	0	0	
+OutpostTable	Стол аванпоста	Управление	craft	0	0	
+SettlementCraftingTable	Стол создания поселения	Управление	craft	0	0	
+StenographersTable	Стол стенографиста	Управление	craft	0	0	
+CourtTable	Судебный стол	Управление	craft	0	0	
+BallotBox	Урна для голосования	Управление	craft	0	0	
+SettlementFlag	Флаг поселения	Управление	craft	0	0	
+SettlementFlagpole	Флагшток поселения	Управление	craft	0	0	
+SettlementShieldBanner	Щитовое знамя поселения	Управление	craft	0	0	
+BeanSprout	Бобовый росток	Урожай	craft	0	0	
+HeartOfPalm	Сердцевина пальмы	Урожай	craft	0	0	
+LargeLumberStockpile	Большой склад из пиломатериалов	Хранение	craft	0	0	
+WoodenLiquidTank	Деревянный резервуар	Хранение	craft	0	0	
+WoodenCrate	Деревянный ящик	Хранение	craft	0	0	
+TinyStockpile	Крошечный склад	Хранение	craft	0	0	
+SmallStockpile	Маленький склад	Хранение	craft	0	0	
+WallMountedTrunk	Настенный сундук	Хранение	craft	0	0	
+WallMountedChest	Подвешиваемый сундук	Хранение	craft	0	0	
+OutpostNetting	Потолочная сетка	Хранение	craft	0	0	
+IndustrialRefrigerator	Промышленный Холодильник	Хранение	craft	0	0	
+StorageSilo	Силосная башня	Хранение	craft	0	0	
+Stockpile	Склад	Хранение	craft	0	0	
+LumberStockpile	Склад из пиломатериалов	Хранение	craft	0	0	
+SteelLiquidTank	Стальной резервуар	Хранение	craft	0	0	
+StorageChest	Сундук	Хранение	craft	0	0	
+PoweredStorageSilo	Электрическая Силосная башня	Хранение	craft	0	0	
+Bank	Банк	Экономика	craft	0	0	
+ContractBoard	Доска объявлений	Экономика	craft	0	0	
+Store	Магазин	Экономика	craft	0	0	
+Mint	Пресс для чеканки монет	Экономика	craft	0	0	
+CurrencyExchange	Пункт обмена валюты	Экономика	craft	0	0	
+Registrar	Регистратор	Экономика	craft	0	0	
+RealEstateDesk	Стол риелтора	Экономика	craft	0	0	
+Windmill	Ветряная мельница	Энергетика	craft	0	0	
+WindTurbine	Ветряная турбина	Энергетика	craft	0	0	
+Waterwheel	Водяное колесо	Энергетика	craft	0	0	
+CombustionGenerator	Генератор внутреннего сгорания	Энергетика	craft	0	0	
+SteamEngine	Паровой двигатель	Энергетика	craft	0	0	
+IndustrialGenerator	Промышленный генератор	Энергетика	craft	0	0	
+SolarGenerator	Солнечный генератор	Энергетика	craft	0	0	
+BioResidue	Биологические отходы	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+CeramicScrap	Битая керамика	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+GlassScrap	Битое стекло	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+WoodScrap	Древесные отходы	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+IronScrap	Железный лом	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+GoldScrap	Золотой лом	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+SpoiledFood	Испорченная еда	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+StoneRubble	Каменный щебень	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+CopperScrap	Медный лом	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+FoodScrap	Пищевые отходы	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+PlasticScrap	Полимерные отходы	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+WhiteBursageSeed	Семечко амброзии кустарниковой	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+BirchSeed	Семечко берёзы	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+BigBluestemSeed	Семечко бородача Жерара	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+BarrelCactusSeed	Семечко бочкообразного кактуса	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+HeliconiaSeed	Семечко геликонии	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+SpruceSeed	Семечко ели	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+ArcticWillowSeed	Семечко ивы арктической	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+DwarfWillowSeed	Семечко ивы травянистой	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+SaxifrageSeed	Семечко камнеломки	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+BullrushSeed	Семечко камыша	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+SaguaroSeed	Семечко карнегии	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+CedarSeed	Семечко кедра	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+LupineSeed	Семечко люпина	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+BunchgrassSeed	Семечко осоки	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+PalmSeed	Семечко пальмы	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+FirSeed	Семечко пихты	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+CeibaSeed	Семечко сейбы	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+RedwoodSeed	Семечко секвойи	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+JointfirSeed	Семечко хвойника	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+OceanSpraySeed	Семечко холодискуcа	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+JoshuaSeed	Семечко юкки коротколистной	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+MixedBiowaste	Смешанные биологические отходы	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+MixedResiduals	Смешанные остатки	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+MixedIndustrialWaste	Смешанные промышленные отходы	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+MixedMetalScrap	Смешанный металлический лом	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+MixedGarbage	Смешанный мусор	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+KingFernSpore	Спора королевского папоротника	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+FilmyFernSpore	Спора тонколистника	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+LatticeMushroomSpores	Споры решёточника красного	Попутный сбор	side	0	0	Семена или споры при сборе и расчистке. Учтён только перенос.
+MixedConstructionScrap	Строительный мусор	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+WetTailings	Сырые хвосты	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+Textiles	Текстильные отходы	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+Tailings	Хвосты	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+ChemicalPollutant	Химические загрязнители	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+ChemicalWaste	Химические отходы	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+ElectronicScrap	Электронные отходы	Попутный сбор	side	0	0	Вторичное сырьё. Учтён только перенос без вычета за утилизацию.
+LargeHangingStoneSign	Большая вывеска из камня	Ручная оценка	manual	0	0	
+LargeStandingStoneSign	Большая табличка из камня	Ручная оценка	manual	0	0	
+PaintBucket	Ведро Краски	Ручная оценка	manual	0	0	
+TownClaimStake	Городской колышек землемера	Ручная оценка	manual	0	0	
+Camera	Камера	Ручная оценка	manual	0	0	
+TrapperLeatherHat	Кожаная шапка Зверолова	Ручная оценка	manual	0	0	
+CountryClaimStake	Колышек землемера Страны	Ручная оценка	manual	0	0	
+FederationClaimStake	Колышек землемера Федерации	Ручная оценка	manual	0	0	
+TownExclaveStake	Колышек эксклава города	Ручная оценка	manual	0	0	
+CountryExclaveStake	Колышек эксклава страны	Ручная оценка	manual	0	0	
+FederationExclaveStake	Колышек эксклава федерации	Ручная оценка	manual	0	0	
+VillagersCowlLowered	Льняной капюшон поселенца	Ручная оценка	manual	0	0	
+SmallHangingStoneSign	Маленькая вывеска из камня	Ручная оценка	manual	0	0	
+SmallStandingStoneSign	Маленькая табличка из камня	Ручная оценка	manual	0	0	
+TrapperFurHat	Меховая шапка Зверолова	Ручная оценка	manual	0	0	
+WanderersHoodRaised	Накинутый Капюшон Странника	Ручная оценка	manual	0	0	
+VillagersCowlRaised	Поднятый льняной капюшон поселенца	Ручная оценка	manual	0	0	
+PrimitiveLeatherBoots	Примитивные кожаные сапоги	Ручная оценка	manual	0	0	
+PrimitiveFurBelt	Примитивный шерстяной пояс	Ручная оценка	manual	0	0	
+PrimitiveLeatherShirt	Простая Кожаная Рубашка	Ручная оценка	manual	0	0	
+PrimitiveLeatherShorts	Простые Кожаные Шорты	Ручная оценка	manual	0	0	
+PrimitiveLeatherPants	Простые кожаные штаны	Ручная оценка	manual	0	0	
+PrimitiveCanvasShorts	Простые шорты из мешковины	Ручная оценка	manual	0	0	
+Sugarcane	Сахарный тростник	Ручная оценка	manual	0	0	
+SeagrassSeed	Семечко водоросли	Ручная оценка	manual	0	0	
+GrassSeed	Семечко травы	Ручная оценка	manual	0	0	
+WaterweedSeed	Семечко элодеи	Ручная оценка	manual	0	0	
+WanderersHoodLowered	Спущенный Капюшон Странника	Ручная оценка	manual	0	0	
+MuffinHat	Старомодный берет	Ручная оценка	manual	0	0	
+StarterCamp	Стартовый лагерь	Ручная оценка	manual	0	0	
+BakingSkillScroll	Страница по Выпечке	Ручная оценка	manual	0	0	
+SmeltingSkillScroll	Страница по Выплавке	Ручная оценка	manual	0	0	
+PotterySkillScroll	Страница по Гончарному делу	Ручная оценка	manual	0	0	
+OilDrillingSkillScroll	Страница по Добыче нефти	Ручная оценка	manual	0	0	
+MasonrySkillScroll	Страница по Каменной кладке	Ручная оценка	manual	0	0	
+BlacksmithSkillScroll	Страница по Ковке	Ручная оценка	manual	0	0	
+CompositesSkillScroll	Страница по Композитам	Ручная оценка	manual	0	0	
+ShipwrightSkillScroll	Страница по Кораблестроению	Ручная оценка	manual	0	0	
+CookingSkillScroll	Страница по Кулинарии	Ручная оценка	manual	0	0	
+PaintingSkillScroll	Страница по Малярному делу	Ручная оценка	manual	0	0	
+MillingSkillScroll	Страница по Мельничному делу	Ручная оценка	manual	0	0	
+MechanicsSkillScroll	Страница по Механике	Ручная оценка	manual	0	0	
+GlassworkingSkillScroll	Страница по Обработке стекла	Ручная оценка	manual	0	0	
+BasicEngineeringSkillScroll	Страница по Основах инженерного дела	Ручная оценка	manual	0	0	
+CuttingEdgeCookingSkillScroll	Страница по Передовой кулинарии	Ручная оценка	manual	0	0	
+RecyclingSkillScroll	Страница по Переработке отходов	Ручная оценка	manual	0	0	
+CarpentrySkillScroll	Страница по Плотницкому делу	Ручная оценка	manual	0	0	
+TailoringSkillScroll	Страница по Портняжному делу	Ручная оценка	manual	0	0	
+AdvancedBakingSkillScroll	Страница по Продвинутой выпечке	Ручная оценка	manual	0	0	
+AdvancedSmeltingSkillScroll	Страница по Продвинутой выплавке	Ручная оценка	manual	0	0	
+AdvancedMasonrySkillScroll	Страница по Продвинутой каменной кладке	Ручная оценка	manual	0	0	
+AdvancedCookingSkillScroll	Страница по Продвинутой кулинарии	Ручная оценка	manual	0	0	
+PaperMillingSkillScroll	Страница по Производству бумаги	Ручная оценка	manual	0	0	
+IndustrySkillScroll	Страница по Промышленности	Ручная оценка	manual	0	0	
+ButcherySkillScroll	Страница по Разделке животных	Ручная оценка	manual	0	0	
+FertilizersSkillScroll	Страница по Удобрениям	Ручная оценка	manual	0	0	
+FarmingSkillScroll	Страница по Фермерству	Ручная оценка	manual	0	0	
+ElectronicsSkillScroll	Страница по Электронике	Ручная оценка	manual	0	0	
+Bycocket	Тиролька	Ручная оценка	manual	0	0	
+PrimitiveCanvasBoots	Тряпичная обувь	Ручная оценка	manual	0	0	
+Tunic	Туника	Ручная оценка	manual	0	0	
+FlaxFlower	Цветок льна	Ручная оценка	manual	0	0	
+PrimitiveCanvasPants	Штаны из мешковины	Ручная оценка	manual	0	0	

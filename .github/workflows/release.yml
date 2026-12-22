@@ -1,0 +1,127 @@
+name: Release Windows x64
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version (e.g. v0.1.0)
+        required: true
+        type: string
+      publish:
+        description: Publish the release after a successful build
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.version || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      CGO_ENABLED: '0'
+      GOOS: windows
+      GOARCH: amd64
+      RELEASE_VERSION: ${{ inputs.version || github.ref_name }}
+    steps:
+      - name: Validate release version
+        shell: pwsh
+        run: |
+          if ($env:RELEASE_VERSION -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+              throw 'Enter a version such as v0.1.0.'
+          }
+
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read release notes
+        shell: pwsh
+        run: |
+          $changelog = Get-Content -LiteralPath CHANGELOG.md -Raw -Encoding utf8
+          $pattern = '(?ms)^## ' + [regex]::Escape($env:RELEASE_VERSION) + '[ \t]*\r?\n(.*?)(?=^## |\z)'
+          $entries = [regex]::Matches($changelog, $pattern)
+          if ($entries.Count -ne 1 -or $entries[0].Groups[1].Value -notmatch '[а-яА-ЯёЁ]') {
+              throw "Provide exactly one Russian changelog entry for $env:RELEASE_VERSION."
+          }
+          $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          Set-Content -LiteralPath $notesFile -Value $entries[0].Groups[1].Value.Trim() -Encoding utf8
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Locate Windows resource compiler
+        shell: pwsh
+        run: |
+          if (!(Get-Command windres -ErrorAction SilentlyContinue)) {
+              $compiler = 'C:\mingw64\bin', 'C:\msys64\mingw64\bin', 'C:\msys64\ucrt64\bin' |
+                  Where-Object { (Test-Path (Join-Path $_ 'windres.exe')) -and (Test-Path (Join-Path $_ 'gcc.exe')) } |
+                  Select-Object -First 1
+              if (!$compiler) {
+                  & 'C:\msys64\usr\bin\bash.exe' -lc 'pacman -S --noconfirm --needed mingw-w64-x86_64-gcc'
+                  if ($LASTEXITCODE) { throw 'MinGW installation failed.' }
+                  $compiler = 'C:\msys64\mingw64\bin'
+              }
+              $env:PATH = "$compiler;$env:PATH"
+              Add-Content -LiteralPath $env:GITHUB_PATH -Value $compiler
+          }
+          windres --version
+          if ($LASTEXITCODE) { throw 'Windows resource compiler unavailable.' }
+
+      - name: Build Windows executable
+        shell: pwsh
+        run: |
+          & .\assets\make-icon.ps1
+          windres -F pe-x86-64 -i assets/app.rc -o resources_windows_amd64.syso -O coff
+          if ($LASTEXITCODE) { throw 'Resource compilation failed.' }
+          $exe = Join-Path $env:RUNNER_TEMP 'Eco-Calculator-windows-x64.exe'
+          $flags = "-H=windowsgui -s -w -X main.appVersion=$env:RELEASE_VERSION -X main.updateRepository=$env:GITHUB_REPOSITORY"
+          go build -trimpath -ldflags $flags -o $exe .
+          if ($LASTEXITCODE) { throw 'Build failed.' }
+
+      - name: Test application and verify update package
+        shell: pwsh
+        run: |
+          $env:ECO_UPDATE_TEST_EXE = Join-Path $env:RUNNER_TEMP 'Eco-Calculator-windows-x64.exe'
+          go test -count=1 ./...
+          if ($LASTEXITCODE) { throw 'Go tests failed.' }
+          go vet ./...
+          if ($LASTEXITCODE) { throw 'Go vet failed.' }
+          $hash = (Get-FileHash -LiteralPath $env:ECO_UPDATE_TEST_EXE -Algorithm SHA256).Hash
+          Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value "Windows x64 $env:RELEASE_VERSION · SHA-256 $hash"
+
+      - name: Publish GitHub release
+        if: github.event_name == 'push' || inputs.publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:RELEASE_VERSION
+          $commit = git rev-parse HEAD
+          if ($LASTEXITCODE) { throw 'Cannot determine the build commit.' }
+          $tag = git tag --list $version
+          if ($LASTEXITCODE) { throw 'Cannot list release tags.' }
+          $tagOptions = @('--target', $commit)
+          if ($tag) {
+              $tagCommit = git rev-parse "refs/tags/${version}^{commit}"
+              if ($LASTEXITCODE -or $tagCommit -ne $commit) {
+                  throw "Tag $version points to a different commit."
+              }
+              $tagOptions = @('--verify-tag')
+          }
+          $exe = Join-Path $env:RUNNER_TEMP 'Eco-Calculator-windows-x64.exe'
+          $notesFile = Join-Path $env:RUNNER_TEMP 'release-notes.md'
+          gh release create $version $exe @tagOptions --repo $env:GITHUB_REPOSITORY --title "Eco Calculator $version" --notes-file $notesFile
+          if ($LASTEXITCODE) { throw 'Release publication failed.' }

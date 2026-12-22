@@ -1,0 +1,44 @@
+# Portable settings and exports
+settings.json
+settings-*.tmp
+.eco-update-*/
+*.exe.update-notes.json
+Exports/
+*.csv
+*.eco
+*.eco.template
+
+# Local builds and generated Windows resources
+/bin/
+/dist/
+*.exe
+*.exe~
+*.syso
+/assets/icon.ico
+*.test
+*.out
+*.prof
+coverage.*
+
+# Local development files
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+*.token
+.netrc
+_netrc
+*.log
+*.tmp
+*.bak
+*.local
+.vscode/
+.idea/
+.vs/
+go.work
+go.work.sum
+Thumbs.db
+Desktop.ini
+.DS_Store
