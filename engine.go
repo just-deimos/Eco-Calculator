@@ -194,15 +194,18 @@ func (a *Calculation) solve(id string) (*Result, error) {
 	return r, nil
 }
 
+func (c *Catalog) alternatives(key string) []string {
+	if strings.HasPrefix(key, "#") {
+		return c.Groups[key]
+	}
+	return []string{key}
+}
+
 // Minimum and recommended prices may select different members of one tag.
 func (a *Calculation) choose(key string, minimum bool) (Price, string, error) {
-	ids := a.Groups[key]
-	if !strings.HasPrefix(key, "#") {
-		ids = []string{key}
-	}
 	best := Price{math.Inf(1), math.Inf(1)}
 	var selected string
-	for _, id := range ids {
+	for _, id := range a.alternatives(key) {
 		x, err := a.solve(id)
 		if err != nil {
 			return Price{}, "", err
@@ -233,19 +236,30 @@ func (a *Calculation) choose(key string, minimum bool) (Price, string, error) {
 	}
 	return best, selected, nil
 }
-func (a *Calculation) batch(id string, r *recipe.Recipe, minimum bool) (Batch, error) {
-	b := Batch{ID: r.ID, Station: a.Items[r.Station].Name, Calories: r.Calories, Minutes: r.Minutes * a.Server.CraftTimeMultiplier, Garbage: r.Garbage, Expensive: a.Server.expensive(r), Energy: r.Energy, Profession: r.Profession, Skill: r.Skill, Level: r.Level}
-	parts := r.Inputs
-	if b.Expensive {
+
+// The ingredient index and price calculation must use the same server variant
+// and the same fuel, including for recipes outside the default price routes.
+func (s ServerSettings) recipeInputs(r *recipe.Recipe) (parts []recipe.Part, fuel string, expensive bool) {
+	parts = r.Inputs
+	expensive = s.expensive(r)
+	if expensive {
 		parts = r.Expensive
 	}
+	switch r.Energy {
+	case "fuel":
+		fuel = "Peat"
+	case "liquid":
+		fuel = "Gasoline"
+	}
+	return
+}
+
+func (a *Calculation) batch(id string, r *recipe.Recipe, minimum bool) (Batch, error) {
+	parts, fuel, expensive := a.Server.recipeInputs(r)
+	b := Batch{ID: r.ID, Station: a.Items[r.Station].Name, Calories: r.Calories, Minutes: r.Minutes * a.Server.CraftTimeMultiplier, Garbage: r.Garbage, Expensive: expensive, Energy: r.Energy, Profession: r.Profession, Skill: r.Skill, Level: r.Level}
 	inputCount := len(parts)
 	var fuelFactors, fuelDivisors []float64
-	if r.Energy == "fuel" || r.Energy == "liquid" {
-		fuel := "Peat"
-		if r.Energy == "liquid" {
-			fuel = "Gasoline"
-		}
+	if fuel != "" {
 		fuelFactors = []float64{r.Power, r.Minutes, a.Server.CraftTimeMultiplier, 60}
 		fuelDivisors = []float64{80000, a.Server.FuelEfficiencyMultiplier}
 		qty := scaledValue(r.Power*b.Minutes*60/(80000*a.Server.FuelEfficiencyMultiplier), fuelFactors, fuelDivisors)
@@ -320,24 +334,6 @@ func (a *Calculation) batch(id string, r *recipe.Recipe, minimum bool) (Batch, e
 	return b, nil
 }
 
-type ProductionFilter struct {
-	Profession, Station string
-}
-
-func (f ProductionFilter) matches(m recipe.Method) bool {
-	if f.Station != "" && f.Station != m.Station {
-		return false
-	}
-	switch f.Profession {
-	case "":
-		return true
-	case "none":
-		return m.Skill == ""
-	default:
-		return f.Profession == m.Profession || f.Profession == m.Skill
-	}
-}
-
 func (a *Calculation) trace(id string, minimum bool) (Result, error) {
 	return a.filteredTrace(id, minimum, ProductionFilter{})
 }
@@ -347,14 +343,14 @@ func (a *Calculation) trace(id string, minimum bool) (Result, error) {
 func (a *Calculation) filteredTrace(id string, minimum bool, f ProductionFilter) (Result, error) {
 	r := *a.Results[id]
 	routes := a.Routes[id]
-	if f != (ProductionFilter{}) {
+	if f.active() {
 		routes = a.Production[id]
 	} else if (!minimum && !r.Custom) || (a.Items[id].Base && !a.Crush) {
 		return r, nil
 	}
 	r.Choices = nil
 	for _, route := range routes {
-		if !f.matches(route.Method) {
+		if !f.matches(a.method(route)) {
 			continue
 		}
 		b, err := a.batch(id, route, minimum)

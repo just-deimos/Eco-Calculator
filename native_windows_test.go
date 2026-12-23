@@ -195,7 +195,81 @@ func TestNativeLayout(t *testing.T) {
 	}
 	d.clearProduction()
 	d.selectID("Brick")
+	clickTip := func(prefix string) {
+		t.Helper()
+		for _, h := range d.hits {
+			if strings.HasPrefix(h.tip, prefix) && h.run != nil {
+				d.click(h.b.x+h.b.w/2, h.b.y+h.b.h/2)
+				return
+			}
+		}
+		t.Fatal("no control for", prefix)
+	}
+	capture("ingredient-button", 1340, 770)
+	clickTip("Где используется · Кирпич")
+	if len(d.v().Ingredients) != 1 || d.v().Ingredients[0] != "Brick" || len(d.rows) == 0 {
+		t.Fatal("ingredient shortcut")
+	}
+	d.key(27)
+	capture("ingredient-back", 1024, 641)
+	clickTip("Выбрать ингредиенты")
+	capture("ingredients", 1464, 911)
+	if d.active == nil || d.active.key != "ingredient" || d.picker == nil {
+		t.Fatal("ingredient search did not get focus")
+	}
+	d.active.live("Wet Brick")
+	capture("ingredient-search", 1024, 641)
+	clickTip("Сырой кирпич · WetBrick")
+	capture("ingredient-checked", 1024, 641)
+	d.active.live("раствор")
+	capture("ingredient-mortar", 1024, 641)
+	clickTip("Строительный раствор · Mortar")
+	d.finish(true)
+	d.request = ""
+	d.picker.query = ""
+	d.picker.search(d.model)
+	capture("ingredient-pair", 1464, 911)
+	if d.picker.preview != 1 || len(d.rows) != 1437 {
+		t.Fatal("preview or premature apply", d.picker.preview, len(d.rows))
+	}
+	clickTip("Применить · Ctrl+Enter")
+	if d.picker != nil || len(d.rows) != 1 || d.v().id != "Brick" {
+		t.Fatal("ingredients not applied")
+	}
+	capture("ingredient-results", 1464, 911)
+	clickTip("Выбрать ингредиенты")
 	d.p = night
+	capture("ingredient-compact", 1024, 641)
+	clickTip("Хотя бы один")
+	if !d.picker.Any || d.picker.preview <= 1 {
+		t.Fatal("any ingredient preview")
+	}
+	capture("ingredient-any", 1024, 641)
+	clickTip("Снять все отметки")
+	d.key(27)
+	if d.picker != nil || len(d.v().Ingredients) != 2 {
+		t.Fatal("cancel changed active filter")
+	}
+	capture("ingredient-dark", 1024, 641)
+	clickTip("Убрать · Сырой кирпич")
+	if len(d.v().Ingredients) != 1 || d.v().Ingredients[0] != "Mortar" {
+		t.Fatal("could not remove one ingredient")
+	}
+	capture("ingredient-one", 960, 610)
+	clickTip("Сбросить ингредиенты")
+	if d.v().ProductionFilter.active() || len(d.rows) != 1437 {
+		t.Fatal("ingredient reset")
+	}
+	d.setIngredients([]string{"OakLog", "Granite"}, false)
+	d.selectID("StoneAxe")
+	capture("ingredient-groups", 1464, 911)
+	d.setIngredients([]string{"WetBrick", "Mortar", "WoodPulp", "ClayMold", "Barrel", "Peat"}, true)
+	capture("ingredient-overflow", 800, 510)
+	clickTip("Показать все ингредиенты")
+	capture("ingredient-narrow", 800, 510)
+	d.key(27)
+	d.setIngredients(nil, false)
+	d.selectID("Brick")
 	d.editing = true
 	capture("compact", 1024, 641)
 	d.navigate(2)
@@ -289,6 +363,16 @@ func TestNativeLayout(t *testing.T) {
 	app.pack = nil
 	d.dpi = 144
 	capture("scaled", 1536, 962)
+	d.openIngredients()
+	capture("ingredient-scaled", 1536, 962)
+	d.active.live("IronScrap")
+	d.key(40)
+	d.key(32)
+	d.ingredientKey(13, true)
+	if d.picker != nil || len(d.v().Ingredients) != 1 || d.v().Ingredients[0] != "IronScrap" {
+		t.Fatal("keyboard ingredient selection")
+	}
+	capture("ingredient-scaled-results", 1536, 962)
 	if strings.Contains(strings.ToLower(notices), "webview") {
 		t.Fatal("unexpected browser dependency")
 	}

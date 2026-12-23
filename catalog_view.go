@@ -84,6 +84,7 @@ type model struct {
 	categories       []choice
 	counts, stations map[string]int
 	stationOptions   []choice
+	ingredients      []choice
 	draft            Config
 	preview          map[string]Price
 	optionsY, infoY  int
@@ -109,6 +110,7 @@ func (m *model) install(st State) {
 			m.matches[i.ID] = fold(strings.Join([]string{i.Name, i.English, i.ID, i.Category}, "|"))
 		}
 	}
+	m.ingredients = m.ingredientOptions()
 	if m.tab < 2 {
 		m.filter()
 	}
@@ -157,20 +159,31 @@ func (m *model) production() {
 	v := m.v()
 	f := ProductionFilter{Profession: v.Profession}
 	m.stations = map[string]int{}
+	stationValid := false
 	for _, i := range m.st.Rows {
 		if len(i.Methods) == 0 {
 			continue
 		}
 		seen := map[string]bool{}
 		for _, method := range i.Methods {
-			if !seen[method.Station] && f.matches(method) {
+			if seen[method.Station] || !f.matches(method) {
+				continue
+			}
+			if method.Station == v.Station {
+				stationValid = true
+			}
+			if v.matchesIngredients(method) {
 				m.stations[method.Station]++
 				seen[method.Station] = true
 			}
 		}
 	}
-	if m.stations[v.Station] == 0 {
+	// Keep a chosen station visible even when the new ingredients give
+	// zero results there. Only changing profession may invalidate it.
+	if !stationValid {
 		v.Station = ""
+	} else if m.stations[v.Station] == 0 {
+		m.stations[v.Station] = 0
 	}
 	m.stationOptions = nil
 	for id := range m.stations {
@@ -182,6 +195,12 @@ func (m *model) production() {
 		return rank(priority, m.stationOptions[a].key) < rank(priority, m.stationOptions[b].key)
 	})
 }
+func (m *model) visibleInList(i Listing, q string) bool {
+	v := m.v()
+	return (v.category == "" || i.Category == v.category) &&
+		(!v.favorites || m.st.Config.Stars[i.ID]) && strings.Contains(m.matches[i.ID], q)
+}
+
 func (m *model) filter() {
 	v := m.v()
 	if m.tab == 1 {
@@ -200,22 +219,11 @@ func (m *model) filter() {
 			m.categories = append(m.categories, choice{i.Category, i.Category})
 		}
 		m.counts[i.Category]++
-		if v.ProductionFilter != (ProductionFilter{}) {
-			ok := false
-			for _, p := range i.Methods {
-				if v.matches(p) {
-					ok = true
-					break
-				}
-			}
-			if !ok {
-				continue
-			}
-		} else if i.Base != (m.tab == 0) {
+		if m.tab == 1 && !v.accepts(i) {
 			continue
 		}
 		m.total++
-		if v.category != "" && i.Category != v.category || v.favorites && !m.st.Config.Stars[i.ID] || !strings.Contains(m.matches[i.ID], q) {
+		if !m.visibleInList(i, q) {
 			continue
 		}
 		m.rows = append(m.rows, i)

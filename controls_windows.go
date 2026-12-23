@@ -68,6 +68,7 @@ type desktop struct {
 	toast                                     string
 	failure, showTip, tracking                bool
 	menu                                      *popup
+	picker                                    *ingredientPicker
 	active                                    *textField
 	inputs                                    []textField
 	request                                   string
@@ -126,6 +127,9 @@ func (d *desktop) confirmDraft() bool {
 	}
 }
 func (d *desktop) navigate(tab int) {
+	if d.picker != nil {
+		d.closeIngredients(false)
+	}
 	if tab == d.tab || !d.canLeave() {
 		return
 	}
@@ -541,6 +545,13 @@ func (d *desktop) key(k uintptr) bool {
 		return true
 	}
 	ctrl := u("GetKeyState", 17)&0x8000 != 0
+	if d.picker != nil {
+		return d.ingredientKey(k, ctrl)
+	}
+	if k == 'I' && ctrl && d.tab == 1 {
+		d.openIngredients()
+		return true
+	}
 	if k == 'K' && ctrl && d.tab < 2 {
 		if d.finish(true) {
 			d.request = "query"

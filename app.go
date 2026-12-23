@@ -22,7 +22,7 @@ var notices string
 
 type Listing struct {
 	ID, Name, English, Category, Mode string
-	Methods                           []recipe.Method
+	Methods                           []productionMethod
 	Base, Known, Custom               bool
 	Price
 	Count int
@@ -34,6 +34,7 @@ type State struct {
 	Fields         []Field
 	ServerDefaults ServerSettings
 	Rows           []Listing
+	Groups         map[string][]string
 }
 type Detail struct {
 	Stats recipe.Stats
@@ -107,12 +108,13 @@ func (a *App) state() State {
 func (a *App) snapshot() State {
 	x := a.current
 	s := State{SettingsFile: a.file, Icons: a.status, Config: x.Config, ServerDefaults: defaultServer(), Fields: fields, Rows: make([]Listing, 0, len(x.Order))}
+	s.Groups = x.Groups
 	for _, id := range x.Order {
 		item := x.Items[id]
 		res := x.Results[id]
 		row := Listing{ID: id, Name: item.Name, English: x.English[id], Category: item.Category, Mode: item.Mode, Base: item.Base, Known: res.Known, Custom: res.Custom, Price: x.shown(id), Count: len(res.Choices)}
 		for _, route := range x.Production[id] {
-			row.Methods = append(row.Methods, route.Method)
+			row.Methods = append(row.Methods, x.method(route))
 		}
 		s.Rows = append(s.Rows, row)
 	}

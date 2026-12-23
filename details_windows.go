@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 	"unsafe"
@@ -129,7 +130,22 @@ func (d *desktop) details(b box) {
 		d.write(box{x, y, w, 28}, i.Name, 20, 700, d.p.ink, alignL)
 		y += 28
 	}
-	d.small(box{x, y, w - 40, 21}, i.English)
+	englishW := w - 40
+	if slices.ContainsFunc(d.ingredients, func(c choice) bool { return c.key == i.ID }) {
+		label := "Где используется"
+		linkW := d.measure(label, 14, 600) + 40
+		if d.measure(i.English, 12, 400) > englishW-linkW-5 {
+			linkW, label = 28, ""
+		}
+		link := box{x + englishW - linkW, y - 3, linkW, 27}
+		if d.hot(link) {
+			d.shape(link, 6, d.p.soft, d.p.soft)
+		}
+		d.buttonText(link, icoFilter, label, d.p.green)
+		d.hit(link, "Где используется · "+i.Name, func() { d.showUses(i.ID) })
+		englishW -= linkW + 5
+	}
+	d.small(box{x, y, englishW, 21}, i.English)
 	d.iconButton(box{x + w - 30, y - 4, 30, 27}, icoCopy, "Скопировать ID · "+i.ID, false, func() { d.copyText(i.ID) })
 	y += 27
 	if d.editing {
@@ -322,9 +338,23 @@ func (d *desktop) batchView(info Detail, x, y, w int) int {
 	d.write(box{x + w - 116, y, 116, 24}, "на "+number(produced)+" шт.", 12, 400, d.p.muted, alignR)
 	y += 28
 	for _, l := range b.Inputs {
+		matched := slices.Contains(v.Ingredients, l.ID)
+		var alternatives []string
+		if l.Tag != "" {
+			for _, id := range v.Ingredients {
+				if id != l.ID && slices.Contains(d.st.Groups[l.Tag], id) {
+					alternatives = append(alternatives, d.index[id].Name)
+				}
+			}
+		}
 		r := box{x - 4, y, w + 8, 50}
+		if len(alternatives) > 0 {
+			r.h += 21
+		}
 		if d.hot(r) {
 			d.shape(r, 7, d.p.hover, d.p.hover)
+		} else if matched || len(alternatives) > 0 {
+			d.shape(r, 7, d.p.soft, d.p.soft)
 		}
 		d.art(box{x, y + 10, 30, 30}, l.ID)
 		sum := number(l.Cost * runs)
@@ -338,9 +368,15 @@ func (d *desktop) batchView(info Detail, x, y, w int) int {
 		d.small(box{x + 38, y + 24, w - costW - 56, 21}, mathLine)
 		d.write(box{x + w - costW - 16, y, costW, 50}, sum, 13, 600, d.p.ink, alignR)
 		d.glyph(box{x + w - 13, y, 16, 50}, icoRight, 11, d.p.green)
-		d.line(x, y+49, w)
-		d.hit(r, l.Name+"  ·  "+mathLine, func() { d.drill(l.ID); d.reveal() })
-		y += 50
+		tip := l.Name + "  ·  " + mathLine
+		if len(alternatives) > 0 {
+			note := "Варианты замены · " + strings.Join(alternatives, ", ")
+			d.write(box{x + 38, y + 45, w - 38, 21}, note, 12, 600, d.p.green, alignL)
+			tip += "  ·  " + note
+		}
+		d.line(x, r.bottom()-1, w)
+		d.hit(r, tip, func() { d.drill(l.ID); d.reveal() })
+		y += r.h
 	}
 	y += 8
 	y = d.pair(x, y, w, "Материалы и топливо", number(b.Materials*runs), false)
@@ -387,7 +423,7 @@ func (d *desktop) batchView(info Detail, x, y, w int) int {
 	note := "Учтены полные циклы. Цена за единицу округляется вверх до сотых."
 	if info.Custom {
 		note = "В каталоге действует своя цена. Здесь показан расчёт производства."
-	} else if b.ID != info.Choices[0].ID || v.ProductionFilter != (ProductionFilter{}) {
+	} else if b.ID != info.Choices[0].ID || v.ProductionFilter.active() {
 		note = "Показан выбранный способ производства. В каталоге остаётся цена по самому дешёвому доступному рецепту."
 	}
 	if !v.minimum && d.st.Config.Rates["markup"] > 0 {

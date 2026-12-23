@@ -14,6 +14,7 @@ The app works offline without an installed copy of Eco. The interface is in Russ
 
 - Compare minimum and recommended prices for any quantity, including full crafting batches and by-products.
 - Filter by profession, specialty, or workstation. Save favorites and export filtered prices to CSV.
+- Find recipes using one or more ingredients, including crafted items and fuel.
 - Adjust labor rates, yields, energy costs, and markup. Import server settings from `Difficulty.eco` and `Balance.eco`.
 - Use the Windows theme or choose light or dark mode. Display game icons from a local Eco installation when available.
 
@@ -22,6 +23,19 @@ The embedded catalogue uses the base game recipes. Personal skill bonuses, works
 ## Getting started
 
 Run the EXE from a writable folder. Open **Предметы** (Items), press `Ctrl+K`, and search for `Brick`. Select **Сырой кирпич** (Wet Brick) in the ingredient list to inspect its cost, then press `Esc` to return.
+
+### Find recipes by ingredient
+
+In **Предметы**, open **Ингредиенты** (`Ctrl+I`). Search by Russian or English name or item ID and check the ingredients you want. The preview counts items matching the current search and other filters.
+
+- **Все сразу** requires all selected ingredients in a single recipe. For example, Wet Brick and Mortar together find Brick.
+- **Хотя бы один** matches recipes that use any of the selected ingredients.
+
+Choose **Применить** (`Ctrl+Enter`) to apply or `Esc` to cancel. Remove individual ingredients under the search box or use **Сбросить** to clear them. For a single ingredient, select **Где используется** in a resource or item card.
+
+The filter checks direct inputs and fuel. It accepts alternatives in ingredient groups such as wood. The recipe card highlights matching inputs and shows eligible alternatives. Catalogue prices stay the same.
+
+### Settings and data
 
 Under **Параметры игры → Экономика** (Game parameters → Economy), the default labor rate is one coin per 100 kcal. Gathering and fishing can cost zero until you set a rate or enter a price with **Редактор цен** (Price editor).
 

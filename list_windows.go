@@ -71,7 +71,9 @@ func (d *desktop) draw() {
 	}
 	title := box{margin, h, w, titleH}
 	body := box{margin, h + titleH, w, d.H - h - titleH - 16}
-	if d.tab < 2 {
+	if d.picker != nil {
+		d.ingredientPage(title, body)
+	} else if d.tab < 2 {
 		d.catalog(title, body)
 	} else {
 		d.settings(title, body)
@@ -171,7 +173,7 @@ func (d *desktop) catalog(title, body box) {
 }
 func (d *desktop) clearProduction() {
 	v := d.v()
-	v.ProductionFilter = ProductionFilter{}
+	v.Profession, v.Station = "", ""
 	v.stationQuery = ""
 	v.filterOffset = 0
 	d.resetList()
@@ -202,7 +204,11 @@ func (d *desktop) filterPanel(b box) {
 	}
 	d.glyph(box{x, y, 20, 30}, icoFilter, 16, d.p.green)
 	d.write(box{x + 27, y, w - 56, 30}, head, 16, 600, d.p.ink, alignL)
-	d.iconButton(box{x + w - 28, y, 30, 30}, icoReset, "Сбросить фильтры", false, clear)
+	tip := "Сбросить фильтры"
+	if d.tab == 1 {
+		tip = "Сбросить профессию и верстак"
+	}
+	d.iconButton(box{x + w - 28, y, 30, 30}, icoReset, tip, false, clear)
 	y += 42
 	d.line(b.x+1, y, b.w-2)
 	y += 10
@@ -351,11 +357,34 @@ func (d *desktop) list(b box, wide bool) {
 	right -= 48
 	if d.tab == 1 || !wide {
 		cw := min(220, b.w*31/100)
+		if d.tab == 1 {
+			cw = min(200, max(122, b.w/4))
+		}
 		d.dropdown(box{right - cw, y, cw, 38}, append([]choice{{"", "Все категории"}}, d.categories...), v.category, func(s string) { v.category = s; d.resetList() })
 		right -= cw + 10
 	}
-	d.searchBox(box{b.x + 14, y, right - b.x - 14, 38}, "query", v.query, "Поиск по названию или ID  ·  Ctrl+K", func(s string) { v.query = s; d.resetList() })
+	if d.tab == 1 {
+		w, icon := 142, icoFilter
+		if b.w < 560 {
+			w, icon = 112, ""
+		}
+		d.button(box{right - w, y, w, 38}, icon, "Ингредиенты", len(v.Ingredients) > 0, "Выбрать ингредиенты · Ctrl+I", d.openIngredients)
+		right -= w + 10
+	}
+	search := box{b.x + 14, y, right - b.x - 14, 38}
+	hint := "Поиск по названию или ID  ·  Ctrl+K"
+	if search.w < 287 {
+		hint = "Предмет или ID"
+		if search.w < 155 {
+			hint = "Поиск"
+		}
+	}
+	d.searchBox(search, "query", v.query, hint, func(s string) { v.query = s; d.resetList() })
 	y += 51
+	if len(v.Ingredients) > 0 {
+		d.ingredientSummary(box{b.x + 14, y - 2, b.w - 28, 30})
+		y += 40
+	}
 	d.fill(box{b.x + 1, y, b.w - 2, 41}, d.p.tint)
 	d.line(b.x+1, y, b.w-2)
 	d.line(b.x+1, y+40, b.w-2)
